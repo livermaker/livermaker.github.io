@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LED制限抵抗 計算 | 電源電圧・Vf・電流から抵抗値を求める</title>
+<meta name="description" content="LEDの制限抵抗値 R=(Vcc−Vf)/If と抵抗の消費電力を計算する無料ツール。色ごとのVfの目安、E12系列の選び方、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ LED制限抵抗</p>
+<div class="toolbox">
+<h1>LED制限抵抗 計算</h1>
+<p class="lead">LEDを点灯させるために直列に入れる制限抵抗の値と、抵抗の消費電力を計算します。</p>
+<div class="formula">R = (V<sub>cc</sub> − V<sub>f</sub>) / I<sub>f</sub></div>
+<div class="row">
+<div><label>電源電圧 V<sub>cc</sub> [V]<input type="number" id="ledVcc" value="5" step="any"></label></div>
+<div><label>LED順方向電圧 V<sub>f</sub> [V]<input type="number" id="ledVf" value="2.0" step="any"></label></div>
+</div>
+<label>流したい電流 I<sub>f</sub> [mA]<input type="number" id="ledIf" value="10" min="0" step="any"></label>
+<div class="result" id="ledResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>LEDは順方向電圧V<sub>f</sub>を超えると急に電流が流れる素子なので、抵抗なしで電源につなぐと大電流が流れて壊れます。直列抵抗が、電源電圧とV<sub>f</sub>の差を電流に変換して、流れる電流を決めます。</p>
+<p>V<sub>f</sub>の目安は、赤・黄が約2.0V、緑が約2.2V、青・白が約3.2Vです。正確な値はLEDのデータシートで確認してください。電流は通常の表示用LEDで5〜20mA程度が目安です。</p>
+<h2>使い方</h2>
+<p>電源電圧、LEDのV<sub>f</sub>、流したい電流を入力してください。計算された抵抗値に近いE12系列の抵抗（100Ω、150Ω、220Ω、330Ωなど）を選びます。抵抗の消費電力も表示されるので、定格（一般的なカーボン抵抗は1/4W=250mW）を超えていないか確認しましょう。</p>
+<h2>計算例</h2>
+<h3>例1：5V電源、赤色LED（V<sub>f</sub>=2.0V）、10mA</h3>
+<p>R = (5−2.0)/0.010 = <b>300Ω</b>、消費電力は30mWです。実際には330Ωを選ぶと約9mA流れます。</p>
+<h3>例2：3.3V電源、青色LED（V<sub>f</sub>=3.2V）、5mA</h3>
+<p>R = (3.3−3.2)/0.005 = <b>20Ω</b>です。電源とV<sub>f</sub>の差が小さいと、電圧のばらつきで電流が大きく変わるので注意が必要です。</p>
+<h3>例3：12V電源、赤色LED（V<sub>f</sub>=2.0V）、20mA</h3>
+<p>R = (12−2.0)/0.020 = <b>500Ω</b>、消費電力は200mWです。1/4W抵抗では余裕が小さいため、1/2W以上の抵抗を選ぶのが安全です。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. 抵抗なしでLEDをつないではいけませんか？</dt><dd>A. いけません。LEDは電圧に対して電流が急激に増えるため、制限抵抗や定電流回路なしでは過電流で破損します。マイコンのピン直結でも抵抗は必要です。</dd><dt>Q. 計算値ぴったりの抵抗がありません。</dt><dd>A. 近いE12系列の値を選んでください。抵抗を大きめに選ぶと電流は少し減って暗くなりますが安全側です。例えば300Ωの計算結果なら330Ωが定番です。</dd><dt>Q. LEDを複数直列につなぐ場合は？</dt><dd>A. V_fの合計をこのツールのV_f欄に入力してください。例えば赤色LED2個直列ならV_f=4.0Vとして計算できます。</dd><dt>Q. 明るさを調整したいときは？</dt><dd>A. 電流を変えると明るさが変わります。抵抗値を変える方法のほか、PWMで点滅のデューティ比を変える方法がよく使われます。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="color-code.html">抵抗カラーコード計算</a></li>
+<li><a href="voltage-divider.html">分圧回路</a></li>
+<li><a href="parallel-series.html">並列抵抗・直列容量</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+function fmtF(hz){if(hz>=1e6)return fmt(hz/1e6)+" MHz";if(hz>=1e3)return fmt(hz/1e3)+" kHz";return fmt(hz)+" Hz"}
+
+function calc(){
+ const vcc=parseFloat($("ledVcc").value),vf=parseFloat($("ledVf").value),i=parseFloat($("ledIf").value)/1000;
+ if(!(i>0)||!isFinite(vcc)||!isFinite(vf)){$("ledResult").textContent="値を入力してください";return}
+ if(vcc<=vf){$("ledResult").textContent="電源電圧がLEDの順方向電圧以下です。点灯しません。";return}
+ const r=(vcc-vf)/i,p=(vcc-vf)*i;
+ $("ledResult").innerHTML="必要な抵抗値：<b>"+fmtR(r)+"</b><br>抵抗の消費電力：<b>"+fmt(p*1000)+" mW</b>";
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

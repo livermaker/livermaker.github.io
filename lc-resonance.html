@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LC共振周波数計算 | 1/(2π√LC) 同調回路・発振回路</title>
+<meta name="description" content="インダクタLとコンデンサCの共振周波数 f0=1/(2π√(LC)) を計算する無料ツール。直列・並列共振の違い、Q値、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ LC共振周波数</p>
+<div class="toolbox">
+<h1>LC共振周波数計算</h1>
+<p class="lead">インダクタLとコンデンサCの共振周波数を計算します。ラジオの同調回路、発振回路、フィルタ設計の基本計算です。</p>
+<div class="formula">f<sub>0</sub> = 1/(2π√(LC))</div>
+<div class="row">
+<div><label>L [µH]<input type="number" id="lcL" value="100" min="0" step="any"></label></div>
+<div><label>C [pF]<input type="number" id="lcC" value="100" min="0" step="any"></label></div>
+</div>
+<div class="result" id="lcResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>共振周波数f<sub>0</sub>では、インダクタのリアクタンス（2πfL）とコンデンサのリアクタンス（1/(2πfC)）が等しくなり、互いに打ち消し合います。直列共振ではインピーダンスが最小に、並列共振では最大になります。</p>
+<p>公式は平方根を含むため、LやCを4倍にするとf<sub>0</sub>は半分になります。周波数を2倍にしたいときは、LかCを1/4にする必要があります。</p>
+<h2>使い方</h2>
+<p>LをµH、CをpFで入力してください。高周波回路ではこの単位の組み合わせがよく使われます。例えばL=100µH、C=100pFでは約1.59MHz（AMラジオ帯の上限付近）になります。</p>
+<h2>計算例</h2>
+<h3>例1：L=100µH、C=100pF</h3>
+<p>f<sub>0</sub> = 1/(2π√(100×10⁻⁶×100×10⁻¹²)) ≒ <b>1.59MHz</b>です。</p>
+<h3>例2：L=10µH、C=100pF</h3>
+<p>f<sub>0</sub> ≒ <b>5.03MHz</b>です。Lを1/10にすると周波数は約3.16倍（√10倍）になります。</p>
+<h3>例3：L=1mH（1000µH）、C=1000pF</h3>
+<p>f<sub>0</sub> ≒ <b>159kHz</b>です。低周波側の共振回路の例です。</p>
+<p class="note">注意：実際の回路では配線の浮遊容量やコイル自体の分布容量が加わるため、共振周波数は計算値より少し低くなることがあります。特にMHz帯以上では無視できません。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. 直列共振と並列共振で周波数は違いますか？</dt><dd>A. 理想的な部品ではどちらも f₀=1/(2π√(LC)) で同じです。違うのは共振時のインピーダンス（直列は最小、並列は最大）です。</dd><dt>Q. Q値とは何ですか？</dt><dd>A. 共振の鋭さを表す値です。Qが高いほど共振周波数付近だけを強く選別できますが、帯域は狭くなります。コイルの抵抗成分がQを下げる主な要因です。</dd><dt>Q. 周波数を少しだけ調整したいときは？</dt><dd>A. 可変コンデンサ（バリコン）やトリマコンデンサでCを微調整するのが一般的です。Cの変化に対する周波数の変化は平方根で効くため、微調整に向いています。</dd><dt>Q. 単位の換算で間違えやすい点は？</dt><dd>A. µH=10⁻⁶H、pF=10⁻¹²Fです。このツールではLをµH、CをpFで入力するので、そのまま数値を入れてください。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="rc-filter.html">RCフィルタ カットオフ周波数</a></li>
+<li><a href="decibel.html">デシベル変換</a></li>
+<li><a href="parallel-series.html">並列抵抗・直列容量</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+function fmtF(hz){if(hz>=1e6)return fmt(hz/1e6)+" MHz";if(hz>=1e3)return fmt(hz/1e3)+" kHz";return fmt(hz)+" Hz"}
+
+function calc(){
+ const l=parseFloat($("lcL").value)*1e-6,c=parseFloat($("lcC").value)*1e-12;
+ if(!(l>0)||!(c>0)){$("lcResult").textContent="LとCを入力してください";return}
+ $("lcResult").innerHTML="共振周波数 f<sub>0</sub> = <b>"+fmtF(1/(2*Math.PI*Math.sqrt(l*c)))+"</b>";
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

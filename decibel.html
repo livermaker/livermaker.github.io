@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>デシベル変換 | dBと電圧比・電力比の相互換算</title>
+<meta name="description" content="電圧比・電力比とデシベル[dB]を相互に変換する無料ツール。20logと10logの違い、早見表、計算例、dBmとの違い、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ デシベル変換</p>
+<div class="toolbox">
+<h1>デシベル変換（dB⇔電圧比・電力比）</h1>
+<p class="lead">電圧比・電力比とデシベル[dB]を相互に変換します。増幅器のゲインやフィルタの減衰量の換算に使えます。</p>
+<div class="formula">電圧：dB = 20 log<sub>10</sub>(V<sub>out</sub>/V<sub>in</sub>)　／　電力：dB = 10 log<sub>10</sub>(P<sub>out</sub>/P<sub>in</sub>)</div>
+<label>変換の種類<select id="dbType">
+<option value="v2db">電圧比 → dB</option><option value="db2v">dB → 電圧比</option>
+<option value="p2db">電力比 → dB</option><option value="db2p">dB → 電力比</option>
+</select></label>
+<label>値（比またはdB）<input type="number" id="dbVal" value="10" step="any"></label>
+<div class="result" id="dbResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>デシベルは、大きな比を扱いやすくするために、比の対数を取る単位です。電力は電圧の2乗に比例するため、電圧比では係数が20、電力比では10になります。ここを取り違えるのが最も多い間違いです。</p>
+<table>
+<tr><th>電圧比</th><th>dB</th><th>電力比</th><th>dB</th></tr>
+<tr><td>2倍</td><td>約+6dB</td><td>2倍</td><td>約+3dB</td></tr>
+<tr><td>10倍</td><td>+20dB</td><td>10倍</td><td>+10dB</td></tr>
+<tr><td>1/2（半分）</td><td>約−6dB</td><td>1/2（半分）</td><td>約−3dB</td></tr>
+<tr><td>約0.707倍</td><td>−3dB</td><td>100倍</td><td>+20dB</td></tr>
+</table>
+<h2>使い方</h2>
+<p>変換の種類を選び、値を入力してください。「電圧比→dB」で10と入れれば+20dB、「dB→電圧比」で−3と入れれば約0.707倍が表示されます。</p>
+<h2>計算例</h2>
+<h3>例1：電圧ゲイン10倍</h3>
+<p>20×log₁₀(10) = <b>+20dB</b>です。オペアンプで10倍増幅したときの表記です。</p>
+<h3>例2：電力が2倍</h3>
+<p>10×log₁₀(2) ≒ <b>+3.01dB</b>です。「3dB増えたら電力は2倍」と覚えると便利です。</p>
+<h3>例3：−3dBの電圧比</h3>
+<p>10^(−3/20) ≒ <b>0.708倍</b>です。フィルタのカットオフ周波数で出力が約70.7%になるのはこの関係です。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. なぜ電圧は20で電力は10なのですか？</dt><dd>A. 電力は電圧の2乗に比例するからです。電力比のdB=10log(P比)にP∝V²を代入すると20log(V比)になります。</dd><dt>Q. dBmとは何ですか？</dt><dd>A. 1mWを基準（0dBm）とした電力の絶対値表示です。例えば10mWは+10dBm、1Wは+30dBmです。このツールのdBは比を表す相対値です。</dd><dt>Q. ゲインがマイナスのdBになるのは？</dt><dd>A. 出力が入力より小さい（減衰している）場合です。例えば電圧比0.1倍は−20dBです。フィルタの阻止域などで使われます。</dd><dt>Q. dB同士は足し算できますか？</dt><dd>A. できます。例えば+20dBの増幅器と+6dBの増幅器を直列につなぐと合計+26dB（電圧比で約20倍）です。これがdBを使う大きな利点です。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="opamp-gain.html">オペアンプ ゲイン計算</a></li>
+<li><a href="rc-filter.html">RCフィルタ カットオフ周波数</a></li>
+<li><a href="lc-resonance.html">LC共振周波数</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+function fmtF(hz){if(hz>=1e6)return fmt(hz/1e6)+" MHz";if(hz>=1e3)return fmt(hz/1e3)+" kHz";return fmt(hz)+" Hz"}
+
+function calc(){
+ const t=$("dbType").value,v=parseFloat($("dbVal").value);
+ if(!isFinite(v)){$("dbResult").textContent="値を入力してください";return}
+ let s="";
+ if(t==="v2db"){if(v<=0){$("dbResult").textContent="比は正の数を入力してください";return}s="<b>"+fmt(20*Math.log10(v))+" dB</b>"}
+ if(t==="db2v")s="電圧比 <b>"+fmt(Math.pow(10,v/20))+" 倍</b>";
+ if(t==="p2db"){if(v<=0){$("dbResult").textContent="比は正の数を入力してください";return}s="<b>"+fmt(10*Math.log10(v))+" dB</b>"}
+ if(t==="db2p")s="電力比 <b>"+fmt(Math.pow(10,v/10))+" 倍</b>";
+ $("dbResult").innerHTML=s;
+}
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# ドメイン差し替え箇所：https://livermaker.github.io/ を実際の公開URLに置換してください
+User-agent: *
+Allow: /
+
+Sitemap: https://livermaker.github.io/sitemap.xml

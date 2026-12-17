@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>並列抵抗・直列容量 合成計算 | 積÷和の公式</title>
+<meta name="description" content="抵抗の並列合成 R=R1R2/(R1+R2) とコンデンサの直列合成 C=C1C2/(C1+C2) を計算する無料ツール。直列抵抗・並列容量との対称性、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ 並列抵抗・直列容量</p>
+<div class="toolbox">
+<h1>並列抵抗・直列容量 合成計算</h1>
+<p class="lead">2つの抵抗を並列につないだときの合成抵抗と、2つのコンデンサを直列につないだときの合成容量を計算します。</p>
+<div class="formula">並列抵抗：R = R<sub>1</sub>R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)　／　直列容量：C = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub>+C<sub>2</sub>)</div>
+<div class="row">
+<div><label>R<sub>1</sub> [kΩ]<input type="number" id="paR1" value="10" min="0" step="any"></label></div>
+<div><label>R<sub>2</sub> [kΩ]<input type="number" id="paR2" value="10" min="0" step="any"></label></div>
+</div>
+<div class="row">
+<div><label>C<sub>1</sub> [µF]<input type="number" id="paC1" value="10" min="0" step="any"></label></div>
+<div><label>C<sub>2</sub> [µF]<input type="number" id="paC2" value="10" min="0" step="any"></label></div>
+</div>
+<div class="result" id="paResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>抵抗を並列につなぐと電流の通り道が増えるため、合成抵抗はどちらの抵抗よりも小さくなります。コンデンサを直列につなぐと、電極間の距離が実質的に広がるため、合成容量はどちらの容量よりも小さくなります。どちらも「積÷和」の形になるのが特徴です。</p>
+<p>逆に、抵抗の直列合成は単純な足し算（R=R<sub>1</sub>+R<sub>2</sub>）、コンデンサの並列合成も足し算（C=C<sub>1</sub>+C<sub>2</sub>）です。この対称性を覚えると混同しません。</p>
+<h2>使い方</h2>
+<p>抵抗はkΩ、容量はµFで入力してください。手持ちの部品を組み合わせて、欲しい値に近い合成値を作りたいときに使えます。同じ値同士の組み合わせでは、合成値はちょうど半分になります。</p>
+<h2>計算例</h2>
+<h3>例1：10kΩと10kΩの並列</h3>
+<p>R = 10×10/(10+10) = <b>5kΩ</b>です。</p>
+<h3>例2：6kΩと3kΩの並列</h3>
+<p>R = 6×3/(6+3) = <b>2kΩ</b>です。</p>
+<h3>例3：10µFと10µFの直列</h3>
+<p>C = 10×10/(10+10) = <b>5µF</b>です。耐電圧は合計分だけ高くなります（容量が等しい場合）。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. 3つ以上の並列抵抗はどう計算しますか？</dt><dd>A. 逆数の和を取ります。1/R = 1/R₁+1/R₂+1/R₃+…として、最後に逆数を取ると合成抵抗になります。このツールで2つずつ合成を繰り返しても同じ結果です。</dd><dt>Q. コンデンサを直列にする理由は？</dt><dd>A. 耐電圧を上げるためや、欲しい容量値を作るためです。ただし電圧の分担は容量の小さい方に多くかかるため、耐電圧の計算には注意が必要です。</dd><dt>Q. 合成値が小さい方の値より小さくなるのは本当ですか？</dt><dd>A. 本当です。例えば1kΩと100kΩの並列は約0.99kΩで、1kΩよりわずかに小さくなります。値の差が大きいと、小さい方がほぼ支配的になります。</dd><dt>Q. インダクタの合成はどうなりますか？</dt><dd>A. インダクタは抵抗と同じで、直列は足し算、並列は積÷和です。ただし磁気的に結合している場合は相互インダクタンスの影響を受けます。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="color-code.html">抵抗カラーコード計算</a></li>
+<li><a href="rc-filter.html">RCフィルタ カットオフ周波数</a></li>
+<li><a href="voltage-divider.html">分圧回路</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+function fmtF(hz){if(hz>=1e6)return fmt(hz/1e6)+" MHz";if(hz>=1e3)return fmt(hz/1e3)+" kHz";return fmt(hz)+" Hz"}
+
+function calc(){
+ const r1=parseFloat($("paR1").value),r2=parseFloat($("paR2").value),c1=parseFloat($("paC1").value),c2=parseFloat($("paC2").value);
+ let s="";
+ if(r1>0&&r2>0)s+="並列抵抗：<b>"+fmt(r1*r2/(r1+r2))+" kΩ</b>";
+ if(c1>0&&c2>0)s+=(s?"<br>":"")+"直列容量：<b>"+fmt(c1*c2/(c1+c2))+" µF</b>";
+ $("paResult").innerHTML=s||"値を入力してください";
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

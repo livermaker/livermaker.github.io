@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RCフィルタ カットオフ周波数計算 | 1/(2πRC)と時定数</title>
+<meta name="description" content="RCローパス／ハイパスフィルタのカットオフ周波数 fc=1/(2πRC) と時定数 τ=RC を計算する無料ツール。公式の意味、部品の選び方、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ RCフィルタ カットオフ周波数</p>
+<div class="toolbox">
+<h1>RCフィルタ カットオフ周波数計算</h1>
+<p class="lead">抵抗RとコンデンサCで作る1次RCフィルタ（ローパス／ハイパス）のカットオフ周波数と時定数を計算します。</p>
+<div class="formula">f<sub>c</sub> = 1/(2πRC)　／　時定数 τ = RC</div>
+<div class="row">
+<div><label>R [kΩ]<input type="number" id="rcR" value="10" min="0" step="any"></label></div>
+<div><label>C [µF]<input type="number" id="rcC" value="0.1" min="0" step="any"></label></div>
+</div>
+<div class="result" id="rcResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>カットオフ周波数f<sub>c</sub>は、フィルタの出力が入力の約70.7%（−3dB）になる周波数です。ローパスフィルタ（直列R・並列C）ではf<sub>c</sub>より低い周波数を通し、高い周波数を減衰させます。ハイパスフィルタ（直列C・並列R）では逆です。どちらの構成でもf<sub>c</sub>の公式は同じです。</p>
+<p>時定数τ=RCは時間領域での目安で、ステップ入力に対して出力が最終値の約63%に達するまでの時間を表します。約5τでほぼ最終値に落ち着きます。</p>
+<h2>使い方</h2>
+<p>RをkΩ、CをµFで入力してください。例えばR=10kΩ、C=0.1µFならf<sub>c</sub>は約159Hzになります。欲しいf<sub>c</sub>が決まっている場合は、Cを入手しやすい値に決めて、Rを調整しながらf<sub>c</sub>を合わせるのが実用的です。</p>
+<h2>計算例</h2>
+<h3>例1：R=10kΩ、C=0.1µF</h3>
+<p>f<sub>c</sub> = 1/(2π×10,000×0.1×10⁻⁶) ≒ <b>159Hz</b>、τ = <b>1ms</b>です。</p>
+<h3>例2：R=4.7kΩ、C=0.047µF</h3>
+<p>f<sub>c</sub> ≒ <b>721Hz</b>、τ ≒ 0.22msです。オーディオ帯域の境目あたりの設計例です。</p>
+<h3>例3：R=10kΩ、C=10µF</h3>
+<p>f<sub>c</sub> ≒ <b>1.59Hz</b>、τ = 100msです。電源の平滑や、ゆっくり変化する信号のノイズ除去に使われる組み合わせです。</p>
+<p class="note">注意：1次RCフィルタの減衰は−20dB/decadeと緩やかです。急峻な遮断が必要な場合は、オペアンプを使ったアクティブフィルタや多段構成を検討しましょう。また、後段回路の入力インピーダンスが低いと、実際のf<sub>c</sub>はずれます。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. ローパスとハイパスで公式は違いますか？</dt><dd>A. カットオフ周波数の公式 f_c=1/(2πRC) はどちらも同じです。違うのは部品の配置（直列と並列のどちらにRとCを置くか）だけです。</dd><dt>Q. カットオフ周波数で出力はどれくらい減りますか？</dt><dd>A. 入力の約70.7%（−3dB）になります。電力では半分です。f_cの10倍の周波数では約1/10（−20dB）まで減衰します（ローパスの場合）。</dd><dt>Q. RとCはどう選べばよいですか？</dt><dd>A. まずCを入手しやすい標準値（0.01µF、0.1µFなど）に決め、Rでf_cを調整するのが一般的です。Rが大きすぎるとノイズや後段の影響を受けやすくなります。</dd><dt>Q. 時定数とカットオフ周波数の関係は？</dt><dd>A. τ=RC、f_c=1/(2πτ) という関係です。τが大きいほどf_cは低くなり、応答はゆっくりになります。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="opamp-gain.html">オペアンプ ゲイン計算</a></li>
+<li><a href="lc-resonance.html">LC共振周波数</a></li>
+<li><a href="decibel.html">デシベル変換</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+function fmtF(hz){if(hz>=1e6)return fmt(hz/1e6)+" MHz";if(hz>=1e3)return fmt(hz/1e3)+" kHz";return fmt(hz)+" Hz"}
+
+function calc(){
+ const r=parseFloat($("rcR").value)*1e3,c=parseFloat($("rcC").value)*1e-6;
+ if(!(r>0)||!(c>0)){$("rcResult").textContent="RとCを入力してください";return}
+ const fc=1/(2*Math.PI*r*c),tau=r*c;
+ $("rcResult").innerHTML="カットオフ周波数 f<sub>c</sub> = <b>"+fmtF(fc)+"</b><br>時定数 τ = <b>"+fmt(tau*1000)+" ms</b>";
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

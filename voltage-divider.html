@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分圧回路 計算 | 抵抗分圧の出力電圧と電流</title>
+<meta name="description" content="抵抗分圧回路の出力電圧 Vout=Vin×R2/(R1+R2) と電流を計算する無料ツール。負荷の影響、抵抗の選び方、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ 分圧回路</p>
+<div class="toolbox">
+<h1>分圧回路（抵抗分圧）計算</h1>
+<p class="lead">2つの抵抗で電圧を分圧したときの出力電圧と、抵抗に流れる電流を計算します。センサ信号の調整や基準電圧の生成に使われます。</p>
+<div class="formula">V<sub>out</sub> = V<sub>in</sub> × R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)</div>
+<label>入力電圧 V<sub>in</sub> [V]<input type="number" id="dvVin" value="5" step="any"></label>
+<div class="row">
+<div><label>R<sub>1</sub>（上側）[kΩ]<input type="number" id="dvR1" value="10" min="0" step="any"></label></div>
+<div><label>R<sub>2</sub>（下側）[kΩ]<input type="number" id="dvR2" value="10" min="0" step="any"></label></div>
+</div>
+<div class="result" id="dvResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>直列につないだ2つの抵抗には同じ電流が流れるため、各抵抗にかかる電圧は抵抗値に比例します。出力は下側の抵抗R<sub>2</sub>の両端から取るのが基本形で、出力電圧は入力電圧に R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>) を掛けた値になります。</p>
+<p>重要な注意点は、出力に負荷（次の回路）をつなぐと、その負荷がR<sub>2</sub>と並列になって分圧比が変わることです。負荷抵抗がR<sub>2</sub>の10倍以上あれば影響は約1割以下、100倍以上あれば約1%以下に収まります。正確さが必要な場合はオペアンプのボルテージフォロワで受けましょう。</p>
+<h2>使い方</h2>
+<p>入力電圧と、上下の抵抗値をkΩで入力してください。出力電圧と、抵抗に流れる電流が表示されます。電流が大きすぎると無駄な消費電力になり、小さすぎると負荷やノイズの影響を受けやすくなります。</p>
+<h2>計算例</h2>
+<h3>例1：5Vを10kΩと10kΩで分圧</h3>
+<p>V<sub>out</sub> = 5 × 10/(10+10) = <b>2.5V</b>、電流は0.25mAです。ちょうど半分になります。</p>
+<h3>例2：12Vを20kΩと10kΩで分圧</h3>
+<p>V<sub>out</sub> = 12 × 10/(20+10) = <b>4.0V</b>です。マイコンのAD入力範囲に合わせる調整の例です。</p>
+<h3>例3：9Vを30kΩと10kΩで分圧</h3>
+<p>V<sub>out</sub> = 9 × 10/(30+10) = <b>2.25V</b>です。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. 分圧回路で電流を取り出せますか？</dt><dd>A. 少しだけなら可能ですが、負荷電流が増えると出力電圧が下がります。電源として使うには向いていません。電流が必要な場合は三端子レギュレータやDC-DCコンバータを使いましょう。</dd><dt>Q. 抵抗値の選び方の目安は？</dt><dd>A. 流れる電流が0.1〜1mA程度になる組み合わせが一般的です。電池駆動では消費電流を抑えるため大きめの抵抗を使いますが、ノイズの影響とのバランスが必要です。</dd><dt>Q. 可変抵抗（ポテンショメータ）との関係は？</dt><dd>A. ポテンショメータは分圧回路の抵抗比を連続的に変えられる部品です。音量調整やセンサの校正に使われます。</dd><dt>Q. 出力電圧が計算とずれるのはなぜですか？</dt><dd>A. 負荷の影響、抵抗の誤差（±5%など）が主な原因です。負荷抵抗が分かれば、R₂との並列合成として計算し直せます。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="opamp-gain.html">オペアンプ ゲイン計算</a></li>
+<li><a href="led-resistor.html">LED制限抵抗</a></li>
+<li><a href="parallel-series.html">並列抵抗・直列容量</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+function fmtF(hz){if(hz>=1e6)return fmt(hz/1e6)+" MHz";if(hz>=1e3)return fmt(hz/1e3)+" kHz";return fmt(hz)+" Hz"}
+
+function calc(){
+ const vin=parseFloat($("dvVin").value),r1=parseFloat($("dvR1").value),r2=parseFloat($("dvR2").value);
+ if(!(r1+r2>0)||!isFinite(vin)){$("dvResult").textContent="値を入力してください";return}
+ const vout=vin*r2/(r1+r2),i=vin/((r1+r2)*1e3)*1000;
+ $("dvResult").innerHTML="出力電圧 V<sub>out</sub> = <b>"+fmt(vout)+" V</b><br>流れる電流：<b>"+fmt(i)+" mA</b>";
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

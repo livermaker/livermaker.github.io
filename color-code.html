@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抵抗カラーコード計算 | 色から抵抗値・誤差を読み取る</title>
+<meta name="description" content="抵抗器のカラーコード（4本帯）から抵抗値と誤差を計算する無料ツール。色を選ぶだけで1kΩ±5%のように表示。読み方、色と数値の対応表、覚え方、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ 抵抗カラーコード計算</p>
+<div class="toolbox">
+<h1>抵抗カラーコード計算</h1>
+<p class="lead">4本帯の抵抗器（カーボン抵抗など）の色の帯から、抵抗値と誤差を読み取るツールです。色を選ぶと抵抗値がその場で表示されます。</p>
+<div class="bands"><div class="band" id="band1"></div><div class="band" id="band2"></div><div class="band" id="band3"></div><div class="band" id="band4"></div></div>
+<div class="row">
+<div><label>第1帯（十の位）<select id="cc1"></select></label></div>
+<div><label>第2帯（一の位）<select id="cc2"></select></label></div>
+</div>
+<div class="row">
+<div><label>第3帯（乗数）<select id="cc3"></select></label></div>
+<div><label>第4帯（誤差）<select id="cc4"></select></label></div>
+</div>
+<div class="result" id="ccResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>読み方と公式</h2>
+<p>4本帯の抵抗器では、帯を左から順に読みます。第1帯と第2帯が2桁の数値を表し、第3帯が乗数（10の何乗を掛けるか）、第4帯が誤差（許容差）を表します。</p>
+<div class="formula">抵抗値 = (第1帯 × 10 + 第2帯) × 乗数</div>
+<table>
+<tr><th>色</th><th>数値</th><th>色</th><th>数値</th></tr>
+<tr><td>黒</td><td>0</td><td>緑</td><td>5</td></tr>
+<tr><td>茶</td><td>1</td><td>青</td><td>6</td></tr>
+<tr><td>赤</td><td>2</td><td>紫</td><td>7</td></tr>
+<tr><td>橙</td><td>3</td><td>灰</td><td>8</td></tr>
+<tr><td>黄</td><td>4</td><td>白</td><td>9</td></tr>
+</table>
+<p>覚え方の例：「黒い礼服（0）、茶を一杯（1）、赤いニンジン（2）、橙は第三の色（3）、黄昏（4）、緑は五月（5）、青二才の六男（6）、紫式部の七七七（7）、灰色の八百屋（8）、白い九十九里（9）」。誤差の帯は金が±5%、銀が±10%が代表的です。</p>
+<h2>使い方</h2>
+<p>抵抗器を、帯が左に寄っている側を左にして持ちます。左から順に4本の帯の色をこのツールで選んでください。上の色見本が選択した色に変わるので、手元の抵抗器と見比べながら確認できます。</p>
+<h2>計算例</h2>
+<h3>例1：茶・黒・赤・金</h3>
+<p>(1×10+0)×10² = 1,000Ω = <b>1kΩ ±5%</b>（950Ω〜1.05kΩ）です。最もよく使う値の一つです。</p>
+<h3>例2：黄・紫・茶・金</h3>
+<p>(4×10+7)×10¹ = <b>470Ω ±5%</b>です。LEDの制限抵抗などでよく使われます。</p>
+<h3>例3：赤・赤・橙・金</h3>
+<p>(2×10+2)×10³ = 22,000Ω = <b>22kΩ ±5%</b>です。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. 帯が5本ある抵抗器はどう読みますか？</dt><dd>A. 5本帯は有効数字3桁＋乗数＋誤差で読みます。金属皮膜抵抗など誤差の小さい抵抗器に多い形式です。このツールは4本帯専用なので、5本帯の場合は左3本を3桁の数値として読み替えてください。</dd><dt>Q. 金色と銀色の帯は数値として読めますか？</dt><dd>A. 第1帯・第2帯には金・銀は使われません。金・銀は乗数（金=×0.1、銀=×0.01）か誤差（金=±5%、銀=±10%）として使われます。1Ω未満の小さい抵抗値では乗数に金・銀が現れます。</dd><dt>Q. どちら側から読むか分かりません。</dt><dd>A. 誤差の帯（金・銀など）は他の帯より少し離れて配置されていることが多く、そちらが右側（最後）です。帯が左に寄っている向きに持つと読みやすくなります。</dd><dt>Q. 表示値とテスターの測定値が少し違うのはなぜですか？</dt><dd>A. 誤差の範囲内（金なら±5%）であれば正常です。例えば1kΩ±5%の抵抗器は950Ω〜1.05kΩの範囲に収まっていれば仕様通りです。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="voltage-divider.html">分圧回路</a></li>
+<li><a href="led-resistor.html">LED制限抵抗</a></li>
+<li><a href="parallel-series.html">並列抵抗・直列容量</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+function fmtF(hz){if(hz>=1e6)return fmt(hz/1e6)+" MHz";if(hz>=1e3)return fmt(hz/1e3)+" kHz";return fmt(hz)+" Hz"}
+
+const colors=[["黒",0,"#222"],["茶",1,"#8b4513"],["赤",2,"#e03131"],["橙",3,"#f08c00"],["黄",4,"#ffd43b"],["緑",5,"#2f9e44"],["青",6,"#1971c2"],["紫",7,"#7048e8"],["灰",8,"#868e96"],["白",9,"#f8f9fa"]];
+const mults=colors.map((c,i)=>[c[0]+" ×10^"+i,Math.pow(10,i),c[2]]).concat([["金 ×0.1",0.1,"#d4af37"],["銀 ×0.01",0.01,"#c0c0c0"]]);
+const tols=[["金 ±5%",5,"#d4af37"],["銀 ±10%",10,"#c0c0c0"],["茶 ±1%",1,"#8b4513"],["赤 ±2%",2,"#e03131"],["緑 ±0.5%",0.5,"#2f9e44"],["青 ±0.25%",0.25,"#1971c2"],["紫 ±0.1%",0.1,"#7048e8"]];
+function fill(sel,arr){arr.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c[0];sel.appendChild(o)})}
+fill($("cc1"),colors);fill($("cc2"),colors);fill($("cc3"),mults);fill($("cc4"),tols);
+$("cc1").value=1;$("cc2").value=0;$("cc3").value=2;$("cc4").value=0;
+function calc(){
+ const d1=colors[$("cc1").value],d2=colors[$("cc2").value],m=mults[$("cc3").value],t=tols[$("cc4").value];
+ $("band1").style.background=d1[2];$("band2").style.background=d2[2];$("band3").style.background=m[2];$("band4").style.background=t[2];
+ const ohm=(d1[1]*10+d2[1])*m[1];
+ $("ccResult").innerHTML="抵抗値：<b>"+fmtR(ohm)+"</b> ±"+t[1]+"%（"+fmtR(ohm*(1-t[1]/100))+" 〜 "+fmtR(ohm*(1+t[1]/100))+"）";
+}
+document.querySelectorAll("select").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

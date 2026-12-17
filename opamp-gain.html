@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オペアンプ ゲイン計算 | 反転増幅・非反転増幅の増幅率</title>
+<meta name="description" content="オペアンプの反転増幅回路・非反転増幅回路の電圧ゲイン（倍率・dB）と出力電圧を抵抗値から計算する無料ツール。公式、使い分け、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ オペアンプ ゲイン計算</p>
+<div class="toolbox">
+<h1>オペアンプ ゲイン計算（反転・非反転増幅）</h1>
+<p class="lead">オペアンプの反転増幅回路・非反転増幅回路について、抵抗値から電圧ゲイン（倍率とdB）と出力電圧を計算します。</p>
+<div class="formula">反転増幅：A<sub>v</sub> = −R<sub>f</sub>/R<sub>1</sub>　／　非反転増幅：A<sub>v</sub> = 1 + R<sub>f</sub>/R<sub>1</sub></div>
+<label>回路の種類<select id="opType"><option value="inv">反転増幅回路</option><option value="noninv">非反転増幅回路</option></select></label>
+<div class="row">
+<div><label>R<sub>1</sub> [kΩ]<input type="number" id="opR1" value="10" min="0" step="any"></label></div>
+<div><label>R<sub>f</sub>（帰還抵抗）[kΩ]<input type="number" id="opRf" value="100" min="0" step="any"></label></div>
+</div>
+<label>入力電圧 V<sub>in</sub> [V]（任意）<input type="number" id="opVin" value="0.1" step="any"></label>
+<div class="result" id="opResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>オペアンプの増幅率は、オペアンプ自体の性能ではなく、外付けの2本の抵抗の比で決まります。これがオペアンプ回路の最大の特徴で、抵抗の比さえ正確なら、安定したゲインが得られます。</p>
+<p>反転増幅回路は入力信号を反転入力端子側に入れる回路で、出力は入力と位相が180°ずれます（マイナス符号）。非反転増幅回路は非反転入力端子に入れる回路で、位相はそのままで、ゲインは必ず1倍以上になります。R<sub>f</sub>=0（出力を直接戻す）とゲイン1倍のボルテージフォロワになります。</p>
+<h2>使い方</h2>
+<p>回路の種類を選び、R<sub>1</sub>とR<sub>f</sub>をkΩ単位で入力してください。入力電圧を入れると出力電圧も表示されます。抵抗の単位がそろっていれば比は同じなので、Ωで考えてもkΩで考えても結果は変わりません（このツールではkΩで入力します）。</p>
+<h2>計算例</h2>
+<h3>例1：反転増幅 R<sub>1</sub>=10kΩ、R<sub>f</sub>=100kΩ</h3>
+<p>A<sub>v</sub> = −100/10 = <b>−10倍</b>（20dB）。入力0.1Vなら出力は−1.0Vです。</p>
+<h3>例2：非反転増幅 R<sub>1</sub>=10kΩ、R<sub>f</sub>=100kΩ</h3>
+<p>A<sub>v</sub> = 1 + 100/10 = <b>11倍</b>（約20.8dB）。反転増幅と同じ抵抗でも「1+」の分だけ大きくなります。</p>
+<h3>例3：反転増幅 R<sub>1</sub>=4.7kΩ、R<sub>f</sub>=47kΩ</h3>
+<p>A<sub>v</sub> = −47/4.7 = <b>−10倍</b>。E12系列の抵抗でもきれいな比が作れます。</p>
+<p class="note">注意：出力電圧が電源電圧の範囲を超えると波形が飽和（クリップ）します。ゲイン×入力振幅が電源範囲に収まるか確認しましょう。また、ゲインを大きくしすぎると周波数特性（帯域）が狭くなります。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. 反転増幅と非反転増幅はどう使い分けますか？</dt><dd>A. 入力インピーダンスが高い必要があるとき（センサの信号など）は非反転増幅、信号の加算や電流入力に近い使い方は反転増幅が向いています。位相が反転して困るかどうかも判断材料です。</dd><dt>Q. ゲインのdB表示は何ですか？</dt><dd>A. 電圧ゲインを 20×log₁₀(|A_v|) で表したものです。10倍=20dB、100倍=40dB、2倍≒6dBです。詳しくはデシベル変換ツールをご覧ください。</dd><dt>Q. 抵抗の値はどのくらいの範囲がよいですか？</dt><dd>A. 一般的には1kΩ〜1MΩ程度が使われます。小さすぎるとオペアンプの出力電流が増え、大きすぎるとノイズやオフセットの影響が目立ちます。</dd><dt>Q. 計算通りの出力が出ません。</dt><dd>A. 電源電圧による飽和、入力電圧範囲の超過、発振などが考えられます。まず出力が電源範囲内か、配線が正しいかを確認してください。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="rc-filter.html">RCフィルタ カットオフ周波数</a></li>
+<li><a href="decibel.html">デシベル変換</a></li>
+<li><a href="voltage-divider.html">分圧回路</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+function fmtF(hz){if(hz>=1e6)return fmt(hz/1e6)+" MHz";if(hz>=1e3)return fmt(hz/1e3)+" kHz";return fmt(hz)+" Hz"}
+
+function calc(){
+ const r1=parseFloat($("opR1").value),rf=parseFloat($("opRf").value),vin=parseFloat($("opVin").value);
+ if(!(r1>0)||!(rf>=0)){$("opResult").textContent="抵抗値を入力してください";return}
+ const g=$("opType").value==="inv"?-rf/r1:1+rf/r1;
+ let s="電圧ゲイン：<b>"+fmt(g)+" 倍</b>（"+fmt(20*Math.log10(Math.abs(g)))+" dB）";
+ if(isFinite(vin))s+="<br>出力電圧 V<sub>out</sub> = <b>"+fmt(g*vin)+" V</b>";
+ $("opResult").innerHTML=s;
+}
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>
