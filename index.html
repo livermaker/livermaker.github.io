@@ -5,7 +5,7 @@
 <meta name="google-site-verification" content="lL1FzaM2I-ekzFoAcC6Wg10FxInLUXQgbWJYgNCM1F0" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>電子工学 計算ツール集 | 抵抗カラーコード・オペアンプ・フィルタ計算</title>
-<meta name="description" content="電子工学の計算をブラウザで手軽に。抵抗カラーコード、オペアンプのゲイン、RCフィルタのカットオフ周波数、LC共振、デシベル変換、分圧回路、LED制限抵抗、並列抵抗・直列容量の無料計算ツール集。公式・計算例・解説付き。">
+<meta name="description" content="電子工学の計算をブラウザで手軽に。抵抗カラーコード、オペアンプ、RCフィルタ、LC共振、デシベル変換、分圧回路、LED制限抵抗、オームの法則、RLCインピーダンス、555タイマ、E系列、波長変換、電池持続時間の無料計算ツール集と解説記事。公式・計算例付き。">
 <link rel="stylesheet" href="style.css">
 <!-- Google Analytics等のアクセス解析タグはここに追加します -->
 <!-- Google AdSenseの審査用コードはここに追加します -->
@@ -24,6 +24,13 @@
 <a href="voltage-divider.html">分圧回路</a>
 <a href="led-resistor.html">LED制限抵抗</a>
 <a href="parallel-series.html">並列抵抗・直列容量</a>
+<a href="ohms-law.html">オームの法則・電力計算</a>
+<a href="impedance.html">RLCインピーダンス計算</a>
+<a href="timer555.html">555タイマ計算</a>
+<a href="e-series.html">抵抗E系列近似</a>
+<a href="wavelength.html">周波数・波長変換</a>
+<a href="battery-life.html">電池持続時間計算</a>
+<a href="index.html#articles">解説記事</a>
 </nav>
 <main class="wide">
 
@@ -41,9 +48,26 @@
 <div class="card"><h2><a href="voltage-divider.html">分圧回路（抵抗分圧）</a></h2><p>2つの抵抗で分圧した出力電圧と電流を計算します。センサ読み取りや基準電圧に。</p></div>
 <div class="card"><h2><a href="led-resistor.html">LED制限抵抗計算</a></h2><p>電源電圧とLEDの順方向電圧から、直列抵抗値と消費電力を計算します。</p></div>
 <div class="card"><h2><a href="parallel-series.html">並列抵抗・直列容量の合成</a></h2><p>抵抗の並列合成とコンデンサの直列合成を計算します。</p></div>
+<div class="card"><h2><a href="ohms-law.html">オームの法則・電力計算</a></h2><p>電圧・電流・抵抗・電力のうち2つから残りを計算します。</p></div>
+<div class="card"><h2><a href="impedance.html">RLCインピーダンス計算</a></h2><p>RLC直列回路のインピーダンスの大きさと位相、共振周波数を計算します。</p></div>
+<div class="card"><h2><a href="timer555.html">555タイマ計算</a></h2><p>非安定マルチバイブレータの周波数・デューティ比と、単安定のパルス幅を計算します。</p></div>
+<div class="card"><h2><a href="e-series.html">抵抗E系列近似</a></h2><p>目標抵抗値に最も近いE12・E24系列の標準値を誤差付きで表示します。</p></div>
+<div class="card"><h2><a href="wavelength.html">周波数・波長変換</a></h2><p>周波数と波長を相互変換します。同軸ケーブルの波長短縮率にも対応。</p></div>
+<div class="card"><h2><a href="battery-life.html">電池持続時間計算</a></h2><p>電池容量と消費電流から駆動時間を計算します。効率係数付き。</p></div>
 </div>
 <!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
 <div class="ad-placeholder">広告スペース</div>
+<div class="card" id="articles">
+<h2>解説記事</h2>
+<p>計算の背景にある考え方を、入門レベルから解説しています。</p>
+</div>
+<div class="grid">
+<div class="card"><h2><a href="article-opamp.html">オペアンプ入門</a></h2><p>理想オペアンプの2つのルールと、反転・非反転・ボルテージフォロワの考え方。</p></div>
+<div class="card"><h2><a href="article-filter.html">フィルタ入門</a></h2><p>ローパス／ハイパス／バンドパス、カットオフ周波数と−3dB、次数と減衰傾斜。</p></div>
+<div class="card"><h2><a href="article-decibel.html">デシベル入門</a></h2><p>なぜ対数を使うのか、電圧20logと電力10logの違い、dBmの読み方。</p></div>
+<div class="card"><h2><a href="article-led.html">LED回路の設計入門</a></h2><p>制限抵抗の決め方、色別の順方向電圧、複数LEDの直列・並列の注意点。</p></div>
+<div class="card"><h2><a href="article-resistor.html">抵抗の選び方入門</a></h2><p>カラーコード、E系列、定格電力、誤差と温度係数、種類の使い分け。</p></div>
+</div>
 <div class="card">
 <h2>このサイトの使い方</h2>
 <p>使いたいツールを上のメニューまたは一覧から選んで、値を入力するだけです。入力と同時に結果が表示されます。単位は各入力欄に書いてあるもの（kΩ、µFなど）に合わせてください。</p>

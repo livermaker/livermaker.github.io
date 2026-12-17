@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LED回路の設計入門｜制限抵抗の決め方とVf・消費電力の計算</title>
+<meta name="description" content="LED回路の設計入門。制限抵抗R=(Vcc−Vf)/Ifの決め方、Vfの色別目安（赤・黄約2.0V、緑約2.2V、青・白約3.2V）、複数LEDの直列・並列の注意点、抵抗の消費電力と定格の選び方を数値例付きで解説します。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+<a href="ohms-law.html">オームの法則・電力計算</a>
+<a href="impedance.html">RLCインピーダンス計算</a>
+<a href="timer555.html">555タイマ計算</a>
+<a href="e-series.html">抵抗E系列近似</a>
+<a href="wavelength.html">周波数・波長変換</a>
+<a href="battery-life.html">電池持続時間計算</a>
+<a href="index.html#articles">解説記事</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ <a href="index.html#articles">解説記事</a> ＞ LED回路の設計入門</p>
+<div class="card">
+<h1>LED回路の設計入門：制限抵抗の決め方</h1>
+<p class="lead">LEDを光らせる回路は電子工作の第一歩ですが、電源に直接つなぐと大電流が流れて壊れてしまいます。電流を決める「制限抵抗」の計算方法と、複数個つなぐときの注意点を解説します。</p>
+<h2>LEDには電流制限が必要</h2>
+<p>LEDはダイオードの一種で、順方向電圧V<sub>f</sub>を超えると電流が急激に増える性質があります。電圧で明るさを制御しようとすると、わずかな電圧変化で電流が大きく変わり、不安定で危険です。そこで抵抗を直列に入れ、抵抗にかかる電圧で電流を決めるのが基本回路です。流したい電流をI<sub>f</sub>とすると、抵抗値は次の式で求まります。</p>
+<div class="formula">R = (V<sub>cc</sub> − V<sub>f</sub>) / I<sub>f</sub></div>
+<h2>V<sub>f</sub>の色別目安とI<sub>f</sub>の決め方</h2>
+<table>
+<tr><th>色</th><th>V<sub>f</sub>の目安</th></tr>
+<tr><td>赤・黄・橙</td><td>約2.0V</td></tr>
+<tr><td>緑（純緑）</td><td>約2.2V（古い黄緑タイプは約2.1V）</td></tr>
+<tr><td>青・白</td><td>約3.2V</td></tr>
+</table>
+<p>V<sub>f</sub>は品種や電流によって変わるため、正確にはデータシートで確認します。I<sub>f</sub>は、一般的な砲弾型LEDでは5〜10mA程度で十分明るく、最大定格は20〜30mA程度のものが多いです。表示用なら数mAでも視認できるため、最初は定格の半分以下を目安にすると安全です。高輝度タイプや照明用パワーLEDでは電流が大きく、放熱設計も必要になります。</p>
+<h2>計算例：5Vで赤色LEDを光らせる</h2>
+<p>V<sub>cc</sub>=5V、V<sub>f</sub>=2.0V、I<sub>f</sub>=10mAとすると、R=(5−2.0)/0.01=300Ωです。入手しやすいE系列の値では330Ωが近く、これを使うと実際の電流は(5−2.0)/330≒9.1mAとなり、明るさはほぼ変わりません。抵抗の消費電力は、抵抗にかかる電圧3.0V×電流9.1mA≒27mWです。一般的な1/4W（250mW）抵抗に対して十分小さいため問題ありません。計算は<a href="led-resistor.html">LED制限抵抗ツール</a>でも行えます。</p>
+<p>注意したいのは、V<sub>cc</sub>とV<sub>f</sub>の差が小さい場合です。例えば3.3V電源で青色LED（V<sub>f</sub>約3.2V）を光らせようとすると、抵抗にかかる電圧は0.1Vしかなく、V<sub>f</sub>の個体差（±0.1V程度）で電流が何倍も変わってしまいます。このような場合は電源電圧を上げるか、定電流回路を使うのが適切です。抵抗にかかる電圧に、ある程度の余裕（1V以上が目安）を持たせるのが安定動作のコツです。</p>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>複数LEDの直列・並列</h2>
+<h3>直列接続</h3>
+<p>直列ではV<sub>f</sub>が合計され、電流は共通になります。例えば12V電源で赤色LEDを3個直列にするとV<sub>f</sub>合計は6.0Vで、I<sub>f</sub>=10mAならR=(12−6.0)/0.01=600Ω、E系列では620Ωが使えます。このとき実際の電流は約9.7mA、抵抗の消費電力は6.0V×9.7mA≒58mWです。直列は抵抗1本で済み、電流が全LEDで等しくなるため明るさがそろいます。ただしV<sub>f</sub>合計が電源電圧を超えないよう個数を決める必要があります。</p>
+<h3>並列接続の注意</h3>
+<p>LEDを直接並列につないで抵抗1本で済ませるのは避けてください。V<sub>f</sub>のわずかな個体差により、V<sub>f</sub>の小さいLEDに電流が集中し、明るさがばらつくうえ、最悪そのLEDが壊れると残りに電流が流れ込んで連鎖的に故障します。並列にする場合は、LEDごとに制限抵抗を入れるのが原則です。直列の列を複数並列にする場合も、列ごとに抵抗を入れます。並列抵抗の合成は<a href="parallel-series.html">並列抵抗・直列容量ツール</a>で計算できます。</p>
+<h2>抵抗の消費電力と定格</h2>
+<p>抵抗の消費電力はP=V×I、またはP=I²Rで計算します。例えば5Vで白色LED（V<sub>f</sub>=3.2V）を20mAで光らせる場合、R=(5−3.2)/0.02=90Ωで、E系列の91Ωを使うと電流は約19.8mA、抵抗の消費電力は1.8V×19.8mA≒36mWです。</p>
+<h2>マイコンのGPIOで光らせる場合</h2>
+<p>ArduinoなどのマイコンのGPIOピンから直接LEDを駆動する場合は、ピンあたりの最大電流（品種によりますが数mA〜20mA程度）を超えないよう注意が必要です。制限抵抗の計算方法は同じで、V<sub>cc</sub>にはGPIOの出力電圧（5V系なら約5V、3.3V系なら約3.3V）を使います。ただし3.3V系で青・白LEDを光らせる場合は前述のとおり電圧の余裕が小さいため、赤や黄のLEDを選ぶか、トランジスタを介して別電源から駆動する構成が無難です。複数のLEDを同時に光らせる場合は、ピンごとの電流だけでなくマイコン全体の合計電流の上限も確認しましょう。明るさを調整したい場合は、電流を変える代わりにPWMで高速に点滅させる方法が一般的で、デューティ比で平均的な明るさを制御できます。</p>
+<p>抵抗には定格電力（1/4W、1/2Wなど）があり、実際の消費電力が定格に近いと発熱して寿命や信頼性が低下します。一般に、消費電力が定格の半分以下になるよう余裕を持たせる「ディレーティング」が推奨されます。上の例なら1/4W抵抗で十分ですが、消費電力が100mWを超えるような設計では1/2W品への変更を検討しましょう。電力の計算は<a href="ohms-law.html">オームの法則・電力計算ツール</a>が便利です。LED自体の消費電力（V<sub>f</sub>×I<sub>f</sub>）と発熱も、電流が大きい場合はあわせて確認してください。</p>
+<p>まとめると、LED回路の設計は「V<sub>f</sub>を確認する→流したいI<sub>f</sub>を決める→R=(V<sub>cc</sub>−V<sub>f</sub>)/I<sub>f</sub>で抵抗値を求めE系列に丸める→実際の電流と抵抗の消費電力を検算する」という手順です。並列ではLEDごとに抵抗、という原則とあわせて覚えておきましょう。</p>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card related"><h2>関連ツール・記事</h2><ul>
+<li><a href="led-resistor.html">LED制限抵抗</a></li>
+<li><a href="ohms-law.html">オームの法則・電力計算</a></li>
+<li><a href="parallel-series.html">並列抵抗・直列容量</a></li>
+</ul></div>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

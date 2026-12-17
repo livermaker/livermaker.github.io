@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オームの法則・電力計算 | V=IR・P=VI から電圧・電流・抵抗・電力を求める</title>
+<meta name="description" content="オームの法則 V=IR と電力 P=VI を使って、電圧・電流・抵抗・電力のうち2つから残り2つを計算する無料ツール。公式の意味、抵抗の定格電力の選び方、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+<a href="ohms-law.html">オームの法則・電力計算</a>
+<a href="impedance.html">RLCインピーダンス計算</a>
+<a href="timer555.html">555タイマ計算</a>
+<a href="e-series.html">抵抗E系列近似</a>
+<a href="wavelength.html">周波数・波長変換</a>
+<a href="battery-life.html">電池持続時間計算</a>
+<a href="index.html#articles">解説記事</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ オームの法則・電力計算</p>
+<div class="toolbox">
+<h1>オームの法則・電力計算</h1>
+<p class="lead">電圧V・電流I・抵抗R・電力Pのうち、分かっている2つを入力すると、残りの2つを計算します。抵抗に流れる電流や、抵抗で消費される電力（発熱）の確認に使えます。</p>
+<div class="formula">V = IR　／　P = VI = I<sup>2</sup>R = V<sup>2</sup>/R</div>
+<div class="row">
+<div><label>電圧 V [V]<input type="number" id="ohmV" value="5" min="0" step="any" placeholder="例：5"></label></div>
+<div><label>電流 I [mA]<input type="number" id="ohmI" min="0" step="any" placeholder="例：50"></label></div>
+</div>
+<div class="row">
+<div><label>抵抗 R [Ω]<input type="number" id="ohmR" value="100" min="0" step="any" placeholder="例：100"></label></div>
+<div><label>電力 P [W]<input type="number" id="ohmP" min="0" step="any" placeholder="例：0.25"></label></div>
+</div>
+<div class="result" id="ohmResult"></div>
+<p class="note">入力するのは2つだけです。3つ以上入力した場合は、値同士がオームの法則と矛盾していないかを確認して表示します。別の組み合わせで計算し直すときは、不要な欄を空欄にしてください。</p>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>オームの法則 V=IR は、抵抗の両端の電圧Vが、流れる電流Iと抵抗値Rの積に等しいという関係です。電圧を固定すれば、抵抗が大きいほど電流は小さくなります。変形すると I=V/R、R=V/I となり、どの量も他の2つから求められます。</p>
+<p>電力Pは単位時間あたりに消費されるエネルギーで、P=VI です。ここにオームの法則を代入すると P=I<sup>2</sup>R、P=V<sup>2</sup>/R とも書けます。抵抗で消費された電力は熱になるため、抵抗器を選ぶときは、計算したPに対して十分な余裕のある定格電力（1/4W、1/2Wなど）の部品を選ぶ必要があります。一般に、実際の消費電力が定格の半分以下になるように選ぶと安心です。</p>
+<h2>使い方</h2>
+<p>V・I・R・Pのうち分かっている2つを入力してください（IはmA単位です）。例えばV=5V、R=100Ωと入力すると、I=50mA、P=0.25Wと表示されます。LEDの制限抵抗のように「電圧と流したい電流から抵抗を求める」場合や、「抵抗と電力から電圧を求める」場合など、どの組み合わせでも計算できます。</p>
+<h2>計算例</h2>
+<h3>例1：V=5V、R=100Ω</h3>
+<p>I = V/R = 5/100 = 0.05A = <b>50mA</b>、P = VI = 5×0.05 = <b>0.25W</b>です。消費電力がちょうど1/4Wになるため、定格1/4Wの抵抗では余裕がなく、1/2W以上の抵抗を選ぶべき組み合わせです。</p>
+<h3>例2：V=12V、I=20mA</h3>
+<p>R = V/I = 12/0.02 = <b>600Ω</b>、P = VI = 12×0.02 = <b>0.24W</b>です。12Vで20mA流したいときの抵抗値の目安になります。</p>
+<h3>例3：V=100V、P=1000W（電熱ヒーター）</h3>
+<p>I = P/V = 1000/100 = <b>10A</b>（10,000mA）、R = V<sup>2</sup>/P = 100<sup>2</sup>/1000 = <b>10Ω</b>です。家庭用電源で大きな電力を使う機器は、抵抗値が小さく大きな電流が流れます。</p>
+<p class="note">注意：この計算は直流、または抵抗だけの回路を前提としています。コイルやコンデンサを含む交流回路では、インピーダンスと位相を考える必要があります。また、実際の抵抗値は温度や誤差（±5%など）で変動します。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. 電流の単位がmAなのはなぜですか？</dt><dd>A. 電子回路では数mA〜数百mA程度の電流を扱うことが多いためです。1A以上の場合は結果にA換算も併記します。入力するときは、0.02Aなら20（mA）と入力してください。</dd><dt>Q. 抵抗の定格電力はどう選べばよいですか？</dt><dd>A. 計算した消費電力Pの2倍以上の定格を選ぶのが目安です。例えばP=0.25Wなら1/2W以上、P=0.1Wなら1/4Wで十分です。定格ぎりぎりで使うと発熱で抵抗値がずれたり、寿命が短くなったりします。</dd><dt>Q. 3つ以上入力するとどうなりますか？</dt><dd>A. V=IRとP=VIの両方が成り立つかを確認します。矛盾がなければそのまま表示し、矛盾していればその旨を表示します。測定値の検算に使えますが、新しく計算したいときは2つだけ残して他を空欄にしてください。</dd><dt>Q. P=I²R と P=V²/R はどちらを使えばよいですか？</dt><dd>A. 分かっている量に合わせて選んでください。電流と抵抗が分かればP=I²R、電圧と抵抗が分かればP=V²/Rが便利です。どちらもP=VIにオームの法則を代入しただけなので、結果は同じです。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="led-resistor.html">LED制限抵抗</a></li>
+<li><a href="voltage-divider.html">分圧回路</a></li>
+<li><a href="parallel-series.html">並列抵抗・直列容量</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+
+function calc(){
+ let v=parseFloat($("ohmV").value);
+ let i=parseFloat($("ohmI").value)/1e3;
+ let r=parseFloat($("ohmR").value);
+ let p=parseFloat($("ohmP").value);
+ const vals={v:v,i:i,r:r,p:p};
+ const keys=Object.keys(vals).filter(k=>isFinite(vals[k]));
+ if(keys.length<2){
+   $("ohmResult").textContent="V・I・R・Pのうち2つを入力してください（現在"+keys.length+"つ）";
+   return;
+ }
+ if(keys.some(k=>vals[k]<0)){
+   $("ohmResult").textContent="負の値は入力できません。0以上の値を入力してください";
+   return;
+ }
+ if(keys.length>=3){
+   // 3つ以上入力された場合は、法則と矛盾していないか確認する
+   const tol=0.02; // 2%以内のずれは丸め誤差として許容
+   const close=(a,b)=>Math.abs(a-b)<=tol*Math.max(Math.abs(a),Math.abs(b),1e-12);
+   let ok=true;
+   if(isFinite(v)&&isFinite(i)&&isFinite(r)&&!close(v,i*r))ok=false;
+   if(isFinite(v)&&isFinite(i)&&isFinite(p)&&!close(p,v*i))ok=false;
+   if(isFinite(i)&&isFinite(r)&&isFinite(p)&&!close(p,i*i*r))ok=false;
+   if(isFinite(v)&&isFinite(r)&&r>0&&isFinite(p)&&!close(p,v*v/r))ok=false;
+   if(!ok){
+     $("ohmResult").innerHTML="入力値同士が矛盾しています（V=IR、P=VIが成り立ちません）。<br>計算し直すときは、2つだけ残して他の欄を空欄にしてください。";
+     return;
+   }
+   // 矛盾がなければ、不足している量だけ補って表示する
+   if(!isFinite(v))v=isFinite(i)&&isFinite(r)?i*r:p/i;
+   if(!isFinite(i))i=v/r;
+   if(!isFinite(r))r=v/i;
+   if(!isFinite(p))p=v*i;
+ }else{
+   // ちょうど2つ入力された場合：組み合わせごとに残り2つを求める
+   if(isFinite(v)&&isFinite(i)){ if(i===0){$("ohmResult").textContent="I=0ではRとPを求められません（Rは無限大、P=0になります）";return} r=v/i; p=v*i; }
+   else if(isFinite(v)&&isFinite(r)){ if(r===0){$("ohmResult").textContent="R=0では電流が無限大になるため計算できません";return} i=v/r; p=v*v/r; }
+   else if(isFinite(v)&&isFinite(p)){ if(v===0){$("ohmResult").textContent="V=0ではIとRを求められません";return} i=p/v; r=i===0?Infinity:v/i; }
+   else if(isFinite(i)&&isFinite(r)){ v=i*r; p=i*i*r; }
+   else if(isFinite(i)&&isFinite(p)){ if(i===0){$("ohmResult").textContent="I=0ではVとRを求められません";return} v=p/i; r=p/(i*i); }
+   else if(isFinite(r)&&isFinite(p)){ v=Math.sqrt(p*r); i=r===0?Infinity:Math.sqrt(p/r); }
+ }
+ const iText=fmt(i*1e3)+" mA"+(i>=1?"（"+fmt(i)+" A）":"");
+ const pText=fmt(p)+" W"+(p>0&&p<1?"（"+fmt(p*1e3)+" mW）":"");
+ $("ohmResult").innerHTML="電圧 V = <b>"+fmt(v)+" V</b><br>電流 I = <b>"+iText+"</b><br>抵抗 R = <b>"+fmtR(r)+"</b><br>電力 P = <b>"+pText+"</b>";
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

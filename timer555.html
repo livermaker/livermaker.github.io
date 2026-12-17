@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>555タイマ計算 | 非安定マルチバイブレータの周波数・デューティ比と単安定パルス幅</title>
+<meta name="description" content="NE555タイマICの非安定マルチバイブレータ（発振周波数 f=1.44/((RA+2RB)C)、デューティ比、High/Low時間）と単安定マルチバイブレータ（パルス幅 T=1.1RC）を計算する無料ツール。計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+<a href="ohms-law.html">オームの法則・電力計算</a>
+<a href="impedance.html">RLCインピーダンス計算</a>
+<a href="timer555.html">555タイマ計算</a>
+<a href="e-series.html">抵抗E系列近似</a>
+<a href="wavelength.html">周波数・波長変換</a>
+<a href="battery-life.html">電池持続時間計算</a>
+<a href="index.html#articles">解説記事</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ 555タイマ計算</p>
+<div class="toolbox">
+<h1>555タイマ計算</h1>
+<p class="lead">タイマIC 555（NE555など）の代表的な2つの使い方、非安定マルチバイブレータ（発振回路）と単安定マルチバイブレータ（ワンショットパルス）の定数を計算します。</p>
+
+<h2>非安定マルチバイブレータ（発振）</h2>
+<div class="formula">f = 1.44/((R<sub>A</sub>+2R<sub>B</sub>)C)　／　デューティ比 = (R<sub>A</sub>+R<sub>B</sub>)/(R<sub>A</sub>+2R<sub>B</sub>)</div>
+<div class="row">
+<div><label>R<sub>A</sub> [kΩ]<input type="number" id="tRA" value="10" min="0" step="any"></label></div>
+<div><label>R<sub>B</sub> [kΩ]<input type="number" id="tRB" value="10" min="0" step="any"></label></div>
+<div><label>C [µF]<input type="number" id="tC" value="0.1" min="0" step="any"></label></div>
+</div>
+<div class="result" id="tResultA"></div>
+
+<h2>単安定マルチバイブレータ（ワンショット）</h2>
+<div class="formula">パルス幅 T = 1.1RC</div>
+<div class="row">
+<div><label>R [kΩ]<input type="number" id="tR" value="100" min="0" step="any"></label></div>
+<div><label>C [µF]<input type="number" id="tCm" value="10" min="0" step="any"></label></div>
+</div>
+<div class="result" id="tResultM"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>555は、コンデンサCの電圧が電源電圧の1/3と2/3の間を行き来することでタイミングを作るICです。非安定マルチバイブレータでは、出力がHighの間はR<sub>A</sub>+R<sub>B</sub>を通してCが充電され、Lowの間はR<sub>B</sub>を通して放電されます。そのためHigh時間は t<sub>High</sub>=0.693(R<sub>A</sub>+R<sub>B</sub>)C、Low時間は t<sub>Low</sub>=0.693R<sub>B</sub>C となり、周波数は f=1.44/((R<sub>A</sub>+2R<sub>B</sub>)C) になります。充電経路の方が抵抗が大きい分、High時間の方が長くなり、デューティ比（High期間の割合）は必ず50%より大きくなります。</p>
+<p>単安定マルチバイブレータでは、トリガが入ると出力がHighになり、Rを通してCが充電されて電源電圧の2/3に達した時点でLowに戻ります。そのパルス幅は T=1.1RC です。係数の1.1は ln(3)≒1.099 から来ています。</p>
+<h2>使い方</h2>
+<p>非安定ではR<sub>A</sub>・R<sub>B</sub>をkΩ、CをµFで入力してください。例えばR<sub>A</sub>=R<sub>B</sub>=10kΩ、C=0.1µFなら f≒480Hz、デューティ比≒66.7% になります。単安定ではRをkΩ、CをµFで入力します。R=100kΩ、C=10µFならパルス幅は1.1秒です。欲しい周波数やパルス幅が決まっている場合は、Cを入手しやすい値に決めて、抵抗を調整しながら合わせるのが実用的です。</p>
+<h2>計算例</h2>
+<h3>例1：非安定 R<sub>A</sub>=R<sub>B</sub>=10kΩ、C=0.1µF</h3>
+<p>f = 1.44/((10+2×10)×10<sup>3</sup>×0.1×10<sup>−6</sup>) = <b>480Hz</b>、デューティ比 = (10+10)/(10+20) ≒ <b>66.7%</b>です。High時間は約1.39ms、Low時間は約0.693msです。</p>
+<h3>例2：非安定 R<sub>A</sub>=1kΩ、R<sub>B</sub>=10kΩ、C=0.01µF</h3>
+<p>f = 1.44/((1+2×10)×10<sup>3</sup>×0.01×10<sup>−6</sup>) ≒ <b>6.86kHz</b>、デューティ比 = 11/21 ≒ <b>52.4%</b>です。R<sub>A</sub>をR<sub>B</sub>より十分小さくすると、デューティ比は50%に近づきます。</p>
+<h3>例3：単安定 R=47kΩ、C=100µF</h3>
+<p>T = 1.1×47×10<sup>3</sup>×100×10<sup>−6</sup> = <b>5.17秒</b>です。ボタンを押すと約5秒間だけ出力がHighになる、遅延スイッチのような回路が作れます。</p>
+<p class="note">注意：実際の周波数やパルス幅は、抵抗・コンデンサの誤差（特に電解コンデンサは±20%程度）や温度でずれます。精度が必要な場合は、フィルムコンデンサや誤差の小さい抵抗を使い、可変抵抗で調整できるようにしましょう。また、R<sub>A</sub>を小さくしすぎると放電時にICへ大きな電流が流れるため、通常は1kΩ以上にします。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. デューティ比を50%以下にはできませんか？</dt><dd>A. 標準の非安定回路では、充電経路（RA+RB）が放電経路（RB）より必ず大きいため、デューティ比は50%より大きくなります。50%以下にしたい場合は、RBにダイオードを並列に入れて充電経路をバイパスする方法や、出力段で分周する方法があります。</dd><dt>Q. RAは省略（0Ω）にできますか？</dt><dd>A. できません。RAが0Ωだと、放電時に電源がIC内部のトランジスタを通して短絡してしまいます。デューティ比を50%に近づけたい場合でも、RAは1kΩ程度以上にしてください。</dd><dt>Q. 計算値と実測値がずれるのはなぜですか？</dt><dd>A. 主な原因は部品の誤差です。電解コンデンサの容量誤差は±20%程度あり、そのまま周波数のずれになります。また、電源電圧や温度、ICの個体差でも多少変化します。厳密な周波数が必要な用途には水晶発振子を使いましょう。</dd><dt>Q. 単安定でパルス出力中に再びトリガを入れるとどうなりますか？</dt><dd>A. 出力がHighの間は新たなトリガを受け付けず、パルス幅は延長されません（再トリガ不可）。トリガ信号は、パルス幅より短い時間でHighに戻す必要があります。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="rc-filter.html">RCフィルタ カットオフ周波数</a></li>
+<li><a href="lc-resonance.html">LC共振周波数</a></li>
+<li><a href="ohms-law.html">オームの法則・電力計算</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtF(hz){if(hz>=1e6)return fmt(hz/1e6)+" MHz";if(hz>=1e3)return fmt(hz/1e3)+" kHz";return fmt(hz)+" Hz"}
+function fmtT(sec){if(sec>=1)return fmt(sec)+" 秒";if(sec>=1e-3)return fmt(sec*1e3)+" ms";return fmt(sec*1e6)+" µs"}
+
+function calcAstable(){
+ const ra=parseFloat($("tRA").value)*1e3;
+ const rb=parseFloat($("tRB").value)*1e3;
+ const c=parseFloat($("tC").value)*1e-6;
+ if(!(ra>0)||!(rb>0)||!(c>0)){$("tResultA").textContent="RA・RB・Cを入力してください（RAは1kΩ以上が目安です）";return}
+ const f=1.44/((ra+2*rb)*c);
+ const duty=(ra+rb)/(ra+2*rb)*100;
+ const tHigh=0.693*(ra+rb)*c;
+ const tLow=0.693*rb*c;
+ $("tResultA").innerHTML=
+   "周波数 f = <b>"+fmtF(f)+"</b>　／　周期 T = <b>"+fmtT(tHigh+tLow)+"</b><br>"+
+   "デューティ比（High期間の割合）= <b>"+fmt(duty)+"%</b><br>"+
+   "High時間 = <b>"+fmtT(tHigh)+"</b>　／　Low時間 = <b>"+fmtT(tLow)+"</b>";
+}
+function calcMonostable(){
+ const r=parseFloat($("tR").value)*1e3;
+ const c=parseFloat($("tCm").value)*1e-6;
+ if(!(r>0)||!(c>0)){$("tResultM").textContent="RとCを入力してください";return}
+ const t=1.1*r*c;
+ $("tResultM").innerHTML="パルス幅 T = <b>"+fmtT(t)+"</b>";
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{calcAstable();calcMonostable();}));
+calcAstable();
+calcMonostable();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

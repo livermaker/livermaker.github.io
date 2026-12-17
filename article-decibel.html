@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>デシベル入門｜電圧20log・電力10logの違いとdBmの換算</title>
+<meta name="description" content="デシベル（dB）入門。なぜ対数を使うのか、電圧比は20log・電力比は10logになる理由、dBmの定義と50Ω系での電圧換算（0dBm≒0.224V）、+3dB・+6dB・+20dBなど覚えておくと便利な値を解説します。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+<a href="ohms-law.html">オームの法則・電力計算</a>
+<a href="impedance.html">RLCインピーダンス計算</a>
+<a href="timer555.html">555タイマ計算</a>
+<a href="e-series.html">抵抗E系列近似</a>
+<a href="wavelength.html">周波数・波長変換</a>
+<a href="battery-life.html">電池持続時間計算</a>
+<a href="index.html#articles">解説記事</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ <a href="index.html#articles">解説記事</a> ＞ デシベル入門</p>
+<div class="card">
+<h1>デシベル入門：なぜ対数なのか、20logと10log</h1>
+<p class="lead">アンプのゲイン、フィルタの減衰、信号の強さ。電子工学では比率を「デシベル（dB）」で表す場面が頻繁にあります。この記事では、なぜ対数を使うのか、電圧と電力で係数が違う理由、そしてdBmの換算までを解説します。</p>
+<h2>なぜ対数（デシベル）を使うのか</h2>
+<p>理由は大きく2つあります。1つ目は、扱う比率の範囲が非常に広いことです。アンプのゲインは10倍、100倍、10000倍と桁が変わり、減衰は1/1000以下にもなります。これをそのまま書くより、対数で「20dB、40dB、80dB」と表すほうが見通しが良くなります。2つ目は、掛け算が足し算になることです。ゲイン10dBのアンプを2段つなげば合計は20dBと、単に足すだけで済みます。段数の多いシステムの利得配分を考えるとき、この性質が大きな助けになります。</p>
+<h2>電圧は20log、電力は10log</h2>
+<div class="formula">電力比： dB = 10 log<sub>10</sub>(P<sub>2</sub>/P<sub>1</sub>)　／　電圧比： dB = 20 log<sub>10</sub>(V<sub>2</sub>/V<sub>1</sub>)</div>
+<p>係数が違うのは、電力が電圧の2乗に比例する（P=V²/R）ためです。電圧が2倍になると電力は4倍になります。電力比で計算すると10log<sub>10</sub>4≒6.02dB、電圧比で計算すると20log<sub>10</sub>2≒6.02dBとなり、同じ値に一致します。つまり係数の違いは「同じ物理量を矛盾なく表すための調整」です。逆に、電圧比に10logを使ってしまうと半分のdB値になってしまうので、ここは最も多い間違いポイントです。なお、電流比も電力が電流の2乗に比例するため20logを使います。</p>
+<h2>覚えておくと便利な値</h2>
+<table>
+<tr><th>dB値</th><th>電圧比</th><th>電力比</th><th>覚え方</th></tr>
+<tr><td>−20dB</td><td>0.1倍</td><td>0.01倍</td><td>電圧1/10</td></tr>
+<tr><td>−6dB</td><td>約0.5倍</td><td>約0.25倍</td><td>電圧半分</td></tr>
+<tr><td>−3dB</td><td>約0.707倍</td><td>0.5倍</td><td>電力半分（フィルタのf<sub>c</sub>）</td></tr>
+<tr><td>0dB</td><td>1倍</td><td>1倍</td><td>変化なし</td></tr>
+<tr><td>+3dB</td><td>約1.41倍</td><td>2倍</td><td>電力2倍</td></tr>
+<tr><td>+6dB</td><td>約2倍</td><td>約4倍</td><td>電圧2倍</td></tr>
+<tr><td>+20dB</td><td>10倍</td><td>100倍</td><td>電圧10倍</td></tr>
+<tr><td>+40dB</td><td>100倍</td><td>10000倍</td><td>電圧100倍</td></tr>
+</table>
+<p>特に「+3dB≒電力2倍」「+6dB≒電圧2倍」「+20dB＝電圧10倍」の3つを覚えると、組み合わせで多くの値を暗算できます。例えば+26dBは20+6なので電圧約20倍、+13dBは10+3で電力約20倍（電圧約4.5倍）といった具合です。正確な換算は<a href="decibel.html">デシベル変換ツール</a>で確認できます。</p>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>dBm：絶対値を表すデシベル</h2>
+<p>ここまでのdBは「比率」でしたが、基準を固定すれば絶対値も表せます。代表例がdBmで、1mWを0dBmとする電力の単位です。</p>
+<div class="formula">dBm = 10 log<sub>10</sub>(P / 1mW)　例：10mW=+10dBm、100mW=+20dBm、1W=+30dBm</div>
+<p>無線通信や高周波回路では信号レベルをdBmで表すのが一般的です。送信出力+20dBm（100mW）、受信感度−100dBm（0.1pW）といった具合に、広い範囲を小さな数字で扱えます。</p>
+<h2>50Ω系での電圧換算の目安</h2>
+<p>高周波回路では特性インピーダンス50Ωが標準のため、dBmと電圧の換算を覚えておくと便利です。P=V²/Rより、0dBm（1mW）を50Ωに加えたときの電圧はV=√(0.001×50)≒0.224V（実効値）になります。</p>
+<table>
+<tr><th>電力</th><th>50Ωでの電圧（実効値）</th></tr>
+<tr><td>−10dBm（0.1mW）</td><td>約0.071V</td></tr>
+<tr><td>0dBm（1mW）</td><td>約0.224V</td></tr>
+<tr><td>+10dBm（10mW）</td><td>約0.707V</td></tr>
+<tr><td>+20dBm（100mW）</td><td>約2.24V</td></tr>
+</table>
+<p>+10dBごとに電圧は約3.16倍（√10倍）になります。なお、これは50Ω負荷に実際に電力を供給している場合の値です。開放端や高インピーダンスで測ると電圧は変わるため、「何Ωに対しての値か」を常に意識しましょう。オーディオ分野では600Ω基準のdBmや、0.775V基準のdBuなど別の基準もあります。</p>
+<h2>計算例とよくある間違い</h2>
+<p>例えば入力10mVの信号を1Vまで増幅するアンプのゲインは100倍で、20log<sub>10</sub>100=40dBです。逆に、ゲイン60dBのアンプは電圧比で1000倍（10の60/20乗）を意味します。マイクの微小信号（数mV）をラインレベル（約1V）まで持ち上げるには、この程度のゲインが必要になります。</p>
+<p>よくある間違いは、(1)電圧比に10logを使ってしまう、(2)基準の違うdB同士をそのまま足し引きする、(3)dBとdBmを混同する、の3つです。特に(2)は、例えば「−10dBmの信号を20dB増幅すると+10dBmになる」という計算は正しい一方、「10dBと10dBを足すと電力が20倍になる」は誤りで、正しくは電力100倍（10倍×10倍）です。dBは常に対数であることを意識し、迷ったら一度倍率に戻して検算する習慣をつけましょう。</p>
+<h2>まとめと使いどころ</h2>
+<p>デシベルは、広い範囲の比率を扱いやすくし、段の合成を足し算にするための道具です。フィルタのカットオフ周波数における−3dB（<a href="article-filter.html">フィルタ入門</a>参照）や、<a href="opamp-gain.html">オペアンプのゲイン</a>表示など、身近な場面で繰り返し登場します。まずは+3dB、+6dB、+20dBの3つを体に覚え込ませ、電圧比は20log、電力比は10logという区別を徹底しましょう。dBmのように後ろに文字が付く単位は基準が固定された絶対値、付かないdBは比率、という区別もあわせて覚えると、データシートや仕様書がぐっと読みやすくなります。</p>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card related"><h2>関連ツール・記事</h2><ul>
+<li><a href="decibel.html">デシベル変換</a></li>
+<li><a href="opamp-gain.html">オペアンプ ゲイン計算</a></li>
+<li><a href="article-filter.html">フィルタ入門（解説記事）</a></li>
+</ul></div>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

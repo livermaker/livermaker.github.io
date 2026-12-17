@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周波数・波長変換計算 | λ=c/fと波長短縮率VF対応</title>
+<meta name="description" content="周波数[MHz]と波長[m]を相互に変換する無料ツール。λ=c×VF/f、波長短縮率（速度係数）VFにも対応し、同軸ケーブルやアンテナの長さ計算に使えます。公式の解説、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+<a href="ohms-law.html">オームの法則・電力計算</a>
+<a href="impedance.html">RLCインピーダンス計算</a>
+<a href="timer555.html">555タイマ計算</a>
+<a href="e-series.html">抵抗E系列近似</a>
+<a href="wavelength.html">周波数・波長変換</a>
+<a href="battery-life.html">電池持続時間計算</a>
+<a href="index.html#articles">解説記事</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ 周波数・波長変換</p>
+<div class="toolbox">
+<h1>周波数・波長変換計算</h1>
+<p class="lead">周波数と波長を相互に変換します。どちらか一方を入力すると、もう一方が自動で計算されます。同軸ケーブルやアンテナで使う波長短縮率（速度係数）VFにも対応しています。</p>
+<div class="formula">λ = c × VF / f　（c = 299,792,458 m/s）</div>
+<div class="row">
+<div><label>周波数 [MHz]<input type="number" id="wlFreq" value="100" min="0" step="any"></label></div>
+<div><label>波長 λ [m]<input type="number" id="wlLambda" value="" min="0" step="any"></label></div>
+</div>
+<div class="row">
+<div><label>波長短縮率 VF（速度係数）<input type="number" id="wlVf" value="1.00" min="0" max="1" step="any"></label></div>
+<div><label>VFの代表例<select id="wlVfPreset">
+<option value="1.00">1.00（自由空間・真空）</option>
+<option value="0.95">0.95（ワイヤアンテナの目安）</option>
+<option value="0.85">0.85（同軸ケーブル・一部）</option>
+<option value="0.80">0.80（同軸ケーブル・発泡ポリエチレン絶縁）</option>
+<option value="0.66">0.66（同軸ケーブル・ポリエチレン絶縁）</option>
+<option value="custom">手入力</option>
+</select></label></div>
+</div>
+<div class="result" id="wlResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>電磁波は光速c（約3.0×10⁸ m/s）で進むので、周波数fと波長λの間には <b>λ = c/f</b> の関係があります。周波数が高いほど波長は短くなります。例えばFM放送の100MHzではλ≒3m、Wi-Fiの2.4GHzではλ≒12.5cmです。</p>
+<p>ただし、同軸ケーブルの中やアンテナの導体上では、電波の進む速さが光速より遅くなります。その割合が<b>波長短縮率（速度係数）VF</b>で、実際の波長は自由空間のVF倍に短くなります：<b>λ = c×VF/f</b>。同軸ケーブルでは絶縁体の材質で決まり、ポリエチレン絶縁で約0.66、発泡ポリエチレン絶縁で約0.80が代表値です。ワイヤアンテナの実効長も自由空間の波長より数%短くなるため、VF≒0.95程度を目安にすることがあります。</p>
+<p>結果には、アンテナ設計でよく使う<b>λ/2（半波長）</b>と<b>λ/4（1/4波長）</b>も表示します。ダイポールアンテナの全長はおよそλ/2、モノポール（ホイップ）アンテナの長さはおよそλ/4です。</p>
+<h2>使い方</h2>
+<p>周波数[MHz]か波長[m]のどちらか一方を入力してください。もう一方が自動で計算されます。ケーブル内の波長やアンテナの短縮を考慮する場合は、VFの代表例を選ぶか、VFを直接入力してください。VFを変更すると、最後に入力した側を基準にもう一方が再計算されます。</p>
+<h2>計算例</h2>
+<h3>例1：100MHz、VF=1.00（自由空間）</h3>
+<p>λ = 299,792,458 / 100,000,000 ≒ <b>3.00m</b>です。λ/4は約0.75mで、FMラジオのロッドアンテナをこのくらい伸ばすと受信しやすくなる理由がここにあります。</p>
+<h3>例2：100MHz、VF=0.66（同軸ケーブル内）</h3>
+<p>λ ≒ 3.00m × 0.66 ≒ <b>1.98m</b>です。ケーブル内では波長が短くなるため、1/4波長のスタブなどを作るときは自由空間の値ではなくVFを掛けた長さで切る必要があります。</p>
+<h3>例3：2,400MHz（2.4GHz）、VF=1.00</h3>
+<p>λ ≒ <b>0.125m（12.5cm）</b>、λ/4 ≒ 3.12cmです。Wi-Fiルーターのアンテナが数cm〜十数cmの長さなのはこのためです。</p>
+<p class="note">注意：VFの値はケーブルの種類や製品によって異なります。正確な長さが必要な場合は、使用するケーブルのデータシートで速度係数（Velocity Factor）を確認してください。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. VF（波長短縮率）とは何ですか？</dt><dd>A. ケーブルや導体の中を進む電波の速さが、真空中の光速の何倍かを示す値です。絶縁体の誘電率が高いほど遅くなり、VFは小さくなります。波長も同じ割合で短くなります。</dd><dt>Q. 暗算で波長を求める方法はありますか？</dt><dd>A. λ[m] ≒ 300 / f[MHz] という近似がよく使われます。100MHzなら3m、144MHzなら約2.08mです。アマチュア無線で144MHz帯を「2mバンド」と呼ぶのはこのためです。</dd><dt>Q. アンテナの長さは波長そのままでよいですか？</dt><dd>A. ダイポールはλ/2、モノポールはλ/4が基本ですが、導体の太さや周囲の影響で実際の共振長は数%短くなります。VF=0.95程度を目安に少し長めに作り、測定しながら切り詰めて調整するのが一般的です。</dd><dt>Q. 周波数が高くなると波長はどうなりますか？</dt><dd>A. 反比例して短くなります。周波数が2倍になると波長は半分です。波長が短いほどアンテナや回路を小さくできますが、基板の配線長や部品の寄生容量の影響が無視できなくなります。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="lc-resonance.html">LC共振周波数</a></li>
+<li><a href="impedance.html">RLCインピーダンス計算</a></li>
+<li><a href="rc-filter.html">RCフィルタ カットオフ周波数</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtLen(m){if(m>=1000)return fmt(m/1000)+" km";if(m<1)return fmt(m*100)+" cm";return fmt(m)+" m"}
+function fmtFreq(mhz){if(mhz>=1000)return fmt(mhz/1000)+" GHz（"+fmt(mhz)+" MHz）";if(mhz<1)return fmt(mhz*1000)+" kHz（"+fmt(mhz)+" MHz）";return fmt(mhz)+" MHz"}
+
+const C=299792458;
+let lastSource="freq";
+function calc(source){
+ if(source)lastSource=source;
+ const vf=parseFloat($("wlVf").value);
+ if(!(vf>0)||vf>1){$("wlResult").textContent="VFは0より大きく1以下で入力してください";return}
+ let freqMHz,lambdaM;
+ if(lastSource==="lambda"){
+  lambdaM=parseFloat($("wlLambda").value);
+  if(!(lambdaM>0)){$("wlResult").textContent="周波数か波長を入力してください";return}
+  freqMHz=C*vf/lambdaM/1e6;
+  $("wlFreq").value=Number(freqMHz.toPrecision(6));
+ }else{
+  freqMHz=parseFloat($("wlFreq").value);
+  if(!(freqMHz>0)){$("wlResult").textContent="周波数か波長を入力してください";return}
+  lambdaM=C*vf/(freqMHz*1e6);
+  $("wlLambda").value=Number(lambdaM.toPrecision(6));
+ }
+ $("wlResult").innerHTML="周波数 f = <b>"+fmtFreq(freqMHz)+"</b><br>波長 λ = <b>"+fmtLen(lambdaM)+"</b>（VF = "+fmt(vf,3)+"）<br>λ/2 = "+fmtLen(lambdaM/2)+"　／　λ/4 = "+fmtLen(lambdaM/4);
+}
+$("wlFreq").addEventListener("input",()=>calc("freq"));
+$("wlLambda").addEventListener("input",()=>calc("lambda"));
+$("wlVf").addEventListener("input",()=>{$("wlVfPreset").value="custom";calc();});
+$("wlVfPreset").addEventListener("change",()=>{
+ const v=$("wlVfPreset").value;
+ if(v!=="custom"){$("wlVf").value=v;calc();}
+});
+calc("freq");
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

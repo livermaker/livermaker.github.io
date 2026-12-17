@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RLC直列インピーダンス計算 | リアクタンス・位相角・共振周波数</title>
+<meta name="description" content="RLC直列回路のインピーダンス |Z|=√(R²+(XL−XC)²)、リアクタンスXL・XC、位相角、共振周波数f0を計算する無料ツール。誘導性・容量性の判定、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+<a href="ohms-law.html">オームの法則・電力計算</a>
+<a href="impedance.html">RLCインピーダンス計算</a>
+<a href="timer555.html">555タイマ計算</a>
+<a href="e-series.html">抵抗E系列近似</a>
+<a href="wavelength.html">周波数・波長変換</a>
+<a href="battery-life.html">電池持続時間計算</a>
+<a href="index.html#articles">解説記事</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ RLCインピーダンス計算</p>
+<div class="toolbox">
+<h1>RLC直列インピーダンス計算</h1>
+<p class="lead">抵抗R・コイルL・コンデンサCを直列につないだ回路について、指定した周波数でのリアクタンス、インピーダンスの大きさ|Z|、位相角、共振周波数を計算します。</p>
+<div class="formula">X<sub>L</sub> = 2πfL　／　X<sub>C</sub> = 1/(2πfC)　／　|Z| = √(R<sup>2</sup>+(X<sub>L</sub>−X<sub>C</sub>)<sup>2</sup>)　／　f<sub>0</sub> = 1/(2π√(LC))</div>
+<div class="row">
+<div><label>R [Ω]<input type="number" id="zR" value="50" min="0" step="any"></label></div>
+<div><label>L [µH]<input type="number" id="zL" value="100" min="0" step="any"></label></div>
+</div>
+<div class="row">
+<div><label>C [pF]<input type="number" id="zC" value="100" min="0" step="any"></label></div>
+<div><label>周波数 f [MHz]<input type="number" id="zF" value="1.59" min="0" step="any"></label></div>
+</div>
+<div class="result" id="zResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>コイルのリアクタンスX<sub>L</sub>=2πfLは周波数に比例して大きくなり、コンデンサのリアクタンスX<sub>C</sub>=1/(2πfC)は周波数に反比例して小さくなります。直列回路ではこの2つが打ち消し合う向きに働くため、全体のインピーダンスは Z = R + j(X<sub>L</sub>−X<sub>C</sub>) と表され、その大きさは |Z|=√(R<sup>2</sup>+(X<sub>L</sub>−X<sub>C</sub>)<sup>2</sup>)、位相角は θ=tan<sup>−1</sup>((X<sub>L</sub>−X<sub>C</sub>)/R) になります。位相角が正なら電圧が電流より進み（誘導性）、負なら遅れます（容量性）。</p>
+<p>X<sub>L</sub>=X<sub>C</sub>となる周波数が共振周波数 f<sub>0</sub>=1/(2π√(LC)) です。共振点ではリアクタンスが相殺されて|Z|=Rと最小になり、位相角は0°、つまり純抵抗として振る舞います。f<sub>0</sub>より低い周波数ではX<sub>C</sub>が勝って容量性、高い周波数ではX<sub>L</sub>が勝って誘導性になります。</p>
+<h2>使い方</h2>
+<p>RをΩ、LをµH、CをpF、周波数をMHzで入力してください。例えばR=50Ω、L=100µH、C=100pF、f=1.59MHzでは、共振周波数f<sub>0</sub>≒1.59MHzにほぼ一致するため、|Z|≒50Ω、位相角≒0°になります。周波数を上下させると、|Z|と位相角がどう変化するかを確認できます。</p>
+<h2>計算例</h2>
+<h3>例1：R=50Ω、L=100µH、C=100pF、f=1.59MHz（共振付近）</h3>
+<p>X<sub>L</sub>≒999Ω、X<sub>C</sub>≒1,001Ωでほぼ相殺され、|Z|≒<b>50.0Ω</b>、位相角≒<b>−2.23°</b>です。共振周波数はf<sub>0</sub>≒<b>1.59MHz</b>で、入力周波数がほぼ一致しています。</p>
+<h3>例2：同じ回路で f=0.5MHz（共振より低い）</h3>
+<p>X<sub>L</sub>≒314Ω、X<sub>C</sub>≒3,183Ωとなり、|Z|≒<b>2.87kΩ</b>、位相角≒<b>−89.0°</b>です。X<sub>C</sub>が支配的な容量性の状態で、電流はほとんど流れません。</p>
+<h3>例3：同じ回路で f=10MHz（共振より高い）</h3>
+<p>X<sub>L</sub>≒6.28kΩ、X<sub>C</sub>≒159Ωとなり、|Z|≒<b>6.12kΩ</b>、位相角≒<b>89.5°</b>です。今度はX<sub>L</sub>が支配的な誘導性の状態になります。</p>
+<p class="note">注意：実際のコイルには巻線抵抗や浮遊容量、コンデンサには等価直列抵抗（ESR）があるため、共振点でも|Z|がRちょうどになることはありません。また、高い周波数では部品のリード線のインダクタンスも無視できなくなります。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. 位相角の符号は何を表しますか？</dt><dd>A. 正なら誘導性で、電圧の位相が電流より進んでいます。負なら容量性で、電圧が電流より遅れています。0°のときは純抵抗と同じ状態で、共振しています。</dd><dt>Q. 共振周波数f0はRで変わりますか？</dt><dd>A. 直列RLC回路の共振周波数 f0=1/(2π√(LC)) はRに依存しません。Rが影響するのは、共振時の|Z|の値（=R）と、共振の鋭さ（Q値）です。Rが小さいほど共振は鋭くなります。</dd><dt>Q. 並列RLC回路でも使えますか？</dt><dd>A. このツールは直列回路専用です。並列回路では共振時に|Z|が最大になるなど性質が逆になります。共振周波数の公式 f0=1/(2π√(LC)) 自体は並列でも同じです。</dd><dt>Q. 単位の換算を間違えやすいのですが？</dt><dd>A. このツールではLをµH、CをpF、周波数をMHzで入力します。例えば0.1µFのコンデンサは100,000pF、10kHzは0.01MHzです。入力欄の単位をよく確認してください。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="lc-resonance.html">LC共振周波数</a></li>
+<li><a href="rc-filter.html">RCフィルタ カットオフ周波数</a></li>
+<li><a href="ohms-law.html">オームの法則・電力計算</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+function fmtF(hz){if(hz>=1e9)return fmt(hz/1e9)+" GHz";if(hz>=1e6)return fmt(hz/1e6)+" MHz";if(hz>=1e3)return fmt(hz/1e3)+" kHz";return fmt(hz)+" Hz"}
+
+function calc(){
+ const r=parseFloat($("zR").value);
+ const l=parseFloat($("zL").value)*1e-6;
+ const c=parseFloat($("zC").value)*1e-12;
+ const f=parseFloat($("zF").value)*1e6;
+ if(!(r>=0)||!(l>0)||!(c>0)||!(f>0)){$("zResult").textContent="R（0以上）と、L・C・周波数（0より大きい値）を入力してください";return}
+ const xl=2*Math.PI*f*l;
+ const xc=1/(2*Math.PI*f*c);
+ const x=xl-xc;
+ const z=Math.sqrt(r*r+x*x);
+ const phase=Math.atan2(x,r)*180/Math.PI;
+ const f0=1/(2*Math.PI*Math.sqrt(l*c));
+ let judge;
+ if(Math.abs(f-f0)/f0<0.01||Math.abs(phase)<5){
+   judge="共振付近（X<sub>L</sub>とX<sub>C</sub>がほぼ相殺されています）";
+ }else if(x>0){
+   judge="誘導性（f &gt; f<sub>0</sub>、X<sub>L</sub>が支配的）";
+ }else{
+   judge="容量性（f &lt; f<sub>0</sub>、X<sub>C</sub>が支配的）";
+ }
+ $("zResult").innerHTML=
+   "X<sub>L</sub> = <b>"+fmtR(xl)+"</b>　／　X<sub>C</sub> = <b>"+fmtR(xc)+"</b><br>"+
+   "インピーダンス |Z| = <b>"+fmtR(z)+"</b><br>"+
+   "位相角 θ = <b>"+fmt(phase)+"°</b><br>"+
+   "共振周波数 f<sub>0</sub> = <b>"+fmtF(f0)+"</b><br>"+
+   "判定：<b>"+judge+"</b>";
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

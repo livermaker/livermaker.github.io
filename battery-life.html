@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>電池持続時間計算 | mAhと消費電流から駆動時間・日数を計算</title>
+<meta name="description" content="電池容量[mAh]と消費電流[mA]から駆動時間[時間]と日数を計算する無料ツール。効率係数にも対応。単3・18650など代表的な電池容量の目安、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+<a href="ohms-law.html">オームの法則・電力計算</a>
+<a href="impedance.html">RLCインピーダンス計算</a>
+<a href="timer555.html">555タイマ計算</a>
+<a href="e-series.html">抵抗E系列近似</a>
+<a href="wavelength.html">周波数・波長変換</a>
+<a href="battery-life.html">電池持続時間計算</a>
+<a href="index.html#articles">解説記事</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ 電池持続時間計算</p>
+<div class="toolbox">
+<h1>電池持続時間計算</h1>
+<p class="lead">電池の容量と回路の消費電流から、どれくらいの時間駆動できるかを計算します。変換損失や使い切れない分を見込む効率係数にも対応しています。</p>
+<div class="formula">駆動時間 [時間] = 容量 [mAh] × 効率係数 / 消費電流 [mA]</div>
+<div class="row">
+<div><label>電池容量 [mAh]<input type="number" id="blCapacity" value="2000" min="0" step="any"></label></div>
+<div><label>消費電流 [mA]<input type="number" id="blCurrent" value="100" min="0" step="any"></label></div>
+<div><label>効率係数（0〜1）<input type="number" id="blEfficiency" value="0.85" min="0" max="1" step="any"></label></div>
+</div>
+<div class="result" id="blResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>電池容量[mAh]は「何mAの電流を何時間流せるか」を表す量です。例えば2000mAhの電池は、理想的には100mAを20時間、200mAを10時間流せます。駆動時間は<b>容量 ÷ 消費電流</b>で求まります。</p>
+<p>ただし実際には、電池の容量を最後まで使い切れるわけではありません。電圧が下がって回路が動作しなくなる分、DC-DCコンバータの変換損失、低温や経年劣化による容量低下などがあるため、実効容量は公称値の7〜9割程度になることが多いです。このツールでは<b>効率係数</b>（初期値0.85）を掛けて、その分を見込めるようにしています。昇圧コンバータを介して使う場合や、余裕を持って見積もる場合は0.7〜0.8程度に下げてください。</p>
+<h2>代表的な電池容量の目安</h2>
+<p>以下は概算の目安です。実際の容量は製品、放電電流、温度、終止電圧によって変わります。</p>
+<table>
+<tr><th>電池</th><th>容量の目安</th><th>公称電圧</th></tr>
+<tr><td>単3アルカリ乾電池</td><td>約2,000mAh</td><td>1.5V</td></tr>
+<tr><td>単4アルカリ乾電池</td><td>約1,000mAh</td><td>1.5V</td></tr>
+<tr><td>単3ニッケル水素充電池</td><td>約1,900〜2,500mAh</td><td>1.2V</td></tr>
+<tr><td>18650リチウムイオン電池</td><td>約3,000mAh（2,600〜3,500mAh）</td><td>3.7V</td></tr>
+<tr><td>スマートフォンの電池</td><td>約3,000〜5,000mAh</td><td>3.7〜3.85V</td></tr>
+<tr><td>コイン電池CR2032</td><td>約220mAh</td><td>3V</td></tr>
+</table>
+<p class="note">注意：mAhは電圧が違えばエネルギーの大きさが違います。電圧の異なる電池同士を比べるときは、エネルギー量[Wh] = 電圧[V] × 容量[Ah] で比較してください。例えば単3アルカリ（1.5V×2Ah=3Wh）と18650（3.7V×3Ah=11.1Wh）では、mAhの比以上にエネルギーの差があります。</p>
+<h2>使い方</h2>
+<p>電池容量[mAh]、回路の平均消費電流[mA]、効率係数を入力してください。駆動時間が時間と日数の両方で表示されます。マイコンのスリープと動作を繰り返す回路では、動作時とスリープ時の電流を時間の割合で加重平均した「平均消費電流」を入力すると実態に近くなります。</p>
+<h2>計算例</h2>
+<h3>例1：容量2,000mAh、消費電流100mA、効率0.85</h3>
+<p>2,000 × 0.85 / 100 = <b>17時間</b>（約0.71日）です。単3アルカリ電池で100mAの回路を動かす場合の目安です。</p>
+<h3>例2：容量3,000mAh（18650）、消費電流50mA、効率0.85</h3>
+<p>3,000 × 0.85 / 50 = <b>51時間</b>（約2.13日）です。センサーノードのような低消費電力の回路なら、数日単位の駆動が見込めます。</p>
+<h3>例3：容量4,000mAh、消費電流500mA、効率0.85</h3>
+<p>4,000 × 0.85 / 500 = <b>6.8時間</b>です。スマートフォンで画面を点けっぱなしにして動画を見るような使い方に近い見積もりです。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. 実際の駆動時間が計算より短いのはなぜですか？</dt><dd>A. 電池容量は決められた放電条件（電流・温度・終止電圧）での値です。大電流で放電すると取り出せる容量は減り、低温でも容量は低下します。また、回路が動作しなくなる電圧までしか使えない分や、コンバータの損失も効いてきます。効率係数を0.7〜0.85に設定して余裕を見てください。</dd><dt>Q. 効率係数はいくつにすればよいですか？</dt><dd>A. 電池を直接つないで使う場合は0.85〜0.9、DC-DCコンバータで昇圧・降圧する場合はコンバータ効率（0.8〜0.95程度）も掛かるので0.7〜0.85が目安です。正確に見積もるなら、実測した駆動時間から逆算して調整するのが確実です。</dd><dt>Q. スリープする回路の平均消費電流はどう求めますか？</dt><dd>A. 「動作時電流×動作時間の割合＋スリープ時電流×スリープ時間の割合」で加重平均します。例えば10mAで1秒動作し、0.01mA（10µA）で99秒スリープする回路の平均は約0.11mAです。スリープ電流を下げることが電池寿命に大きく効きます。</dd><dt>Q. mAhとWhはどう違いますか？</dt><dd>A. mAhは電荷の量、Whはエネルギーの量です。Wh = V × Ah で換算できます。モバイルバッテリーの容量表示（例：10,000mAh）は内部電池の電圧（約3.7V）基準のことが多く、5V出力で取り出せる量は電圧変換の分だけmAh換算では小さくなります。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="ohms-law.html">オームの法則・電力計算</a></li>
+<li><a href="led-resistor.html">LED制限抵抗</a></li>
+<li><a href="voltage-divider.html">分圧回路</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+
+function calc(){
+ const capacity=parseFloat($("blCapacity").value);
+ const current=parseFloat($("blCurrent").value);
+ const efficiency=parseFloat($("blEfficiency").value);
+ if(!(capacity>0)||!(current>0)){$("blResult").textContent="容量と消費電流を入力してください";return}
+ if(!(efficiency>0)||efficiency>1){$("blResult").textContent="効率係数は0より大きく1以下で入力してください";return}
+ const hours=capacity*efficiency/current;
+ const days=hours/24;
+ let extra;
+ if(hours<1)extra="（約"+fmt(hours*60)+" 分）";
+ else if(days>=365)extra="（約"+fmt(days)+" 日 ≒ "+fmt(days/365)+" 年）";
+ else extra="（約"+fmt(days)+" 日）";
+ $("blResult").innerHTML="駆動時間 = <b>"+fmt(hours)+" 時間</b>"+extra+"<br>実効容量 = "+fmt(capacity*efficiency)+" mAh（公称 "+fmt(capacity)+" mAh × 効率 "+fmt(efficiency,3)+"）";
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>

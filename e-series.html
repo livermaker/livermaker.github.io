@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抵抗E系列近似計算 | E12・E24系列で最も近い抵抗値</title>
+<meta name="description" content="目標の抵抗値から、E12系列・E24系列で最も近い標準抵抗値と誤差（%）を計算する無料ツール。前後の候補も表示。E系列の仕組み、許容差との関係、計算例、FAQ付き。">
+<link rel="stylesheet" href="style.css">
+<!-- Google Analytics等のアクセス解析タグはここに追加します -->
+<!-- Google AdSenseの審査用コードはここに追加します -->
+</head>
+<body>
+<header class="site">
+<p class="sitename"><a href="index.html">電子工学 計算ツール集</a></p>
+<p>回路設計とレポート作成に。公式と解説付きの無料計算ツール</p>
+</header>
+<nav class="tools">
+<a href="color-code.html">抵抗カラーコード計算</a>
+<a href="opamp-gain.html">オペアンプ ゲイン計算</a>
+<a href="rc-filter.html">RCフィルタ カットオフ周波数</a>
+<a href="lc-resonance.html">LC共振周波数</a>
+<a href="decibel.html">デシベル変換</a>
+<a href="voltage-divider.html">分圧回路</a>
+<a href="led-resistor.html">LED制限抵抗</a>
+<a href="parallel-series.html">並列抵抗・直列容量</a>
+<a href="ohms-law.html">オームの法則・電力計算</a>
+<a href="impedance.html">RLCインピーダンス計算</a>
+<a href="timer555.html">555タイマ計算</a>
+<a href="e-series.html">抵抗E系列近似</a>
+<a href="wavelength.html">周波数・波長変換</a>
+<a href="battery-life.html">電池持続時間計算</a>
+<a href="index.html#articles">解説記事</a>
+</nav>
+<main>
+
+<p class="breadcrumb"><a href="index.html">トップ</a> ＞ 抵抗E系列近似</p>
+<div class="toolbox">
+<h1>抵抗E系列近似計算</h1>
+<p class="lead">計算で求めた目標抵抗値に対して、実際に購入できるE12系列・E24系列の標準値の中で最も近いものと、その誤差を表示します。</p>
+<div class="formula">誤差 [%] = (標準値 − 目標値) / 目標値 × 100</div>
+<div class="row">
+<div><label>目標抵抗値 [Ω]<input type="number" id="esTarget" value="300" min="0" step="any"></label></div>
+</div>
+<div class="result" id="esResult"></div>
+</div>
+<!-- 広告スペース：AdSense等の広告コードはここに貼り付けます -->
+<div class="ad-placeholder">広告スペース</div>
+<div class="card">
+<h2>公式の意味</h2>
+<p>抵抗器はあらゆる値が売られているわけではなく、<b>E系列</b>と呼ばれる標準値の並びから選ぶのが基本です。E12系列は1桁あたり12種類、E24系列は24種類の値があり、これに10の累乗（×1、×10、×100、…）を掛けたものが実際の抵抗値になります。</p>
+<table>
+<tr><th>系列</th><th>基本値（×10<sup>n</sup>）</th><th>主な許容差</th></tr>
+<tr><td>E12</td><td>10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82</td><td>±10%</td></tr>
+<tr><td>E24</td><td>10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91</td><td>±5%</td></tr>
+</table>
+<p>例えばE24系列なら、…270Ω、300Ω、330Ω、360Ω…や、…2.7kΩ、3.0kΩ、3.3kΩ、3.6kΩ…といった値が標準値です。値の間隔は等差ではなく、ほぼ等比（一定の比率）になっています。これは、抵抗値の「ずれ」が絶対値ではなく割合（%）で効いてくるためです。隣り合う値の比率はE12で約1.21倍、E24で約1.10倍です。</p>
+<p>このツールでは、目標値の前後にある候補と、最も近い候補（等距離の場合は両方）、それぞれの誤差%を表示します。</p>
+<h2>使い方</h2>
+<p>回路計算で得られた目標抵抗値をΩ単位で入力してください。例えば目標が4.7kΩなら「4700」と入力します。E12とE24の両方について、最も近い標準値と誤差が表示されます。手持ちの部品や購入予定の系列に合わせて選んでください。</p>
+<p>誤差が回路の性能にどう影響するかは用途次第です。LEDの制限抵抗やプルアップ抵抗のように大まかでよい場合はE12で十分なことが多く、分圧比やフィルタのカットオフ周波数を決める抵抗では、誤差の小さいE24（あるいはE96などの細かい系列）を選ぶと設計値に近づけられます。</p>
+<h2>計算例</h2>
+<h3>例1：目標300Ω</h3>
+<p>E24系列には300Ωそのものがあるので誤差<b>0%</b>です。E12系列では270Ω（誤差<b>−10%</b>）と330Ω（誤差<b>+10%</b>）が等距離で並びます。どちらを選ぶかは回路によります（後述のFAQ参照）。</p>
+<h3>例2：目標5,000Ω（5kΩ）</h3>
+<p>E12系列では4.7kΩ（誤差<b>−6%</b>）が最も近く、E24系列では5.1kΩ（誤差<b>+2%</b>）が最も近くなります。E24の方が細かい分、目標に近づけられます。</p>
+<h3>例3：目標12,500Ω（12.5kΩ）</h3>
+<p>E12系列では12kΩ（誤差<b>−4%</b>）が最も近く、E24系列では12kΩ（−4%）と13kΩ（+4%）が等距離です。分圧回路など比率が重要な場合は、もう一方の抵抗も合わせて比が保たれる組み合わせを探すのがコツです。</p>
+<p class="note">注意：標準値にぴったり合っても、実際の抵抗器には許容差（±5%など）があります。精度が必要な回路では、許容差の小さい部品を選ぶか、実測して選別しましょう。</p>
+</div>
+<div class="card"><h2>よくある質問</h2><dl class="faq"><dt>Q. E12とE24はどう使い分けますか？</dt><dd>A. E12は許容差±10%、E24は±5%の部品に対応する系列として使われてきました。入手性と価格ではE12が有利なことが多く、設計値への近さではE24が有利です。最近はE24の値で許容差±1%の金属皮膜抵抗も普通に売られています。</dd><dt>Q. 前後の候補が等距離のときはどちらを選べばよいですか？</dt><dd>A. 回路の目的で決めます。例えばLEDの制限抵抗では、大きい方を選ぶと電流が減って安全側になります。逆に、確実に電流を流したい場合や、時定数を長くしたい場合など、ずれの方向が結果にどう効くかを考えて選んでください。</dd><dt>Q. もっと細かい系列はありますか？</dt><dd>A. E48（±2%）、E96（±1%）、E192（±0.5%）などがあります。精密な分圧や計測回路ではE96系列の金属皮膜抵抗がよく使われます。</dd><dt>Q. 目標値にどうしても近づけたい場合は？</dt><dd>A. 抵抗を直列・並列に組み合わせると中間の値を作れます。例えば300Ωは、E12の270Ωと33Ωの直列で303Ω、330Ωと3.3kΩの並列で約299Ωになります。組み合わせの計算には並列抵抗・直列容量のツールが使えます。</dd></dl></div>
+<div class="card related"><h2>関連ツール</h2><ul><li><a href="color-code.html">抵抗カラーコード計算</a></li>
+<li><a href="parallel-series.html">並列抵抗・直列容量</a></li>
+<li><a href="led-resistor.html">LED制限抵抗</a></li></ul></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=4)=>{if(!isFinite(x))return"―";return Number(x.toPrecision(d)).toLocaleString("ja-JP",{maximumSignificantDigits:d})};
+function fmtR(ohm){if(ohm>=1e6)return fmt(ohm/1e6)+" MΩ";if(ohm>=1e3)return fmt(ohm/1e3)+" kΩ";return fmt(ohm)+" Ω"}
+function fmtErr(candidate,target){const e=(candidate-target)/target*100;return (e>0?"+":"")+fmt(e,3)+"%"}
+
+const E12=[10,12,15,18,22,27,33,39,47,56,68,82];
+const E24=[10,11,12,13,15,16,18,20,22,24,27,30,33,36,39,43,47,51,56,62,68,75,82,91];
+function seriesValues(base){
+ const vals=[];
+ for(let n=-2;n<=7;n++){for(const b of base)vals.push(b*Math.pow(10,n));}
+ return vals.sort((a,b)=>a-b);
+}
+function nearestInfo(base,target){
+ const vals=seriesValues(base);
+ let idx=vals.findIndex(v=>v>=target);
+ if(idx<0)idx=vals.length-1;
+ const upper=vals[idx];
+ const lower=idx>0?vals[idx-1]:vals[0];
+ if(Math.abs(upper-target)<1e-9*target){
+  // 目標値そのものが標準値にある場合
+  return {nearest:[upper],prev:lower,next:idx+1<vals.length?vals[idx+1]:upper};
+ }
+ const dLower=Math.abs(target-lower),dUpper=Math.abs(upper-target);
+ let nearest;
+ if(Math.abs(dLower-dUpper)<1e-9*target)nearest=[lower,upper];
+ else nearest=[dLower<dUpper?lower:upper];
+ return {nearest:nearest,prev:lower,next:upper};
+}
+function seriesLine(name,base,target){
+ const info=nearestInfo(base,target);
+ const near=info.nearest.map(v=>"<b>"+fmtR(v)+"</b>（誤差 "+fmtErr(v,target)+"）").join(" と ");
+ return name+"系列：最も近い値 "+near+"<br>　前候補 "+fmtR(info.prev)+"（誤差 "+fmtErr(info.prev,target)+"）／ 次候補 "+fmtR(info.next)+"（誤差 "+fmtErr(info.next,target)+"）";
+}
+function calc(){
+ const target=parseFloat($("esTarget").value);
+ if(!(target>0)){$("esResult").textContent="目標抵抗値を入力してください";return}
+ $("esResult").innerHTML="目標 "+fmtR(target)+" に対して<br>"+seriesLine("E12",E12,target)+"<br>"+seriesLine("E24",E24,target);
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+calc();
+</script>
+
+</main>
+<footer class="site">
+<p><a href="index.html">トップ</a><a href="about.html">サイトについて・免責事項</a><a href="privacy.html">プライバシーポリシー</a></p>
+<p>計算結果は目安です。実際の設計では部品の誤差・定格を確認してください。</p>
+</footer>
+</body>
+</html>
